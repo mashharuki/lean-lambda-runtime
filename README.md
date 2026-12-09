@@ -68,6 +68,8 @@ Stop the foreground emulator with Ctrl-C. To run the full local CI suite, includ
 
 ## Deploy the sample
 
+See the [CDK quickstart](website/docs/cdk-quickstart.md) for AWS setup, invocation, and cleanup.
+
 From the repository root, run `make synth` to install the locked npm dependencies, compile the CDK app and write the CloudFormation template to `infra/cdk/cdk.out/LeanLambda.template.json`.
 
 After deployment has been approved, select the AWS profile and region for the target account and start Docker. Bootstrap the environment once if required, then deploy. These targets create AWS resources:

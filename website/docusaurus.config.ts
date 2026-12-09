@@ -3,7 +3,7 @@ import type { Config } from "@docusaurus/types";
 const config: Config = {
   title: "Lean Lambda Runtime",
   tagline: "Bringing Formal Verification to Serverless Computing.",
-  favicon: "img/favicon.svg",
+  favicon: "img/favicon.png",
   url: "https://mashharuki.github.io",
   baseUrl: "/lean-lambda-runtime/",
   organizationName: "mashharuki",
@@ -23,9 +23,10 @@ const config: Config = {
   themeConfig: {
     navbar: {
       title: "Lean Lambda Runtime",
-      logo: { alt: "Lean Lambda Runtime", src: "img/logo.svg" },
+      logo: { alt: "Lean Lambda Runtime", src: "img/lean-lambda-icon.png" },
       items: [
         { to: "/docs/", label: "Documentation", position: "left" },
+        { to: "/docs/cdk-quickstart", label: "CDK Quickstart", position: "left" },
         { to: "/docs/architecture", label: "Architecture", position: "left" },
         { href: "https://github.com/mashharuki/lean-lambda-runtime", label: "GitHub", position: "right" },
       ],
@@ -34,7 +35,8 @@ const config: Config = {
       style: "dark",
       links: [
         { title: "Documentation", items: [
-          { label: "Quick start", to: "/docs/" },
+          { label: "Local quickstart", to: "/docs/#quick-start" },
+          { label: "CDK quickstart", to: "/docs/cdk-quickstart" },
           { label: "Specification", to: "/docs/specification" },
           { label: "Roadmap", to: "/docs/roadmap" },
         ] },

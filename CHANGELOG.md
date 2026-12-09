@@ -10,6 +10,7 @@ This is the initial prototype. The public API and packaging may change before th
 - A sequential Runtime API loop with separate initialization and invocation error reporting. A failed terminal POST ends the worker.
 - Two kernel-checked properties of the lifecycle model covering request ID preservation and the initial state transition.
 - A Hello World sample, an x86_64 Amazon Linux 2023 container image and a CDK stack for manual deployment.
+- A CDK quickstart for deploying, invoking and removing the Hello World stack, plus a new documentation logo and favicon.
 - Make targets for local development and CI, including mock HTTP tests, emulator invocations and CDK synthesis.
 - GitHub issue forms for bug reports and feature requests, and a pull request template for changes and verification results.
 

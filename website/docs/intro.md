@@ -15,7 +15,8 @@ The runtime has been tested locally with the AWS Lambda Runtime Interface Emulat
 :::
 
 <div className="hero-actions">
-  <Link className="button button--primary button--lg" to="/docs/architecture">Explore the architecture</Link>
+  <Link className="button button--primary button--lg" to="/docs/cdk-quickstart">Deploy with CDK</Link>
+  <Link className="button button--secondary button--lg" to="/docs/architecture">Explore the architecture</Link>
   <Link className="button button--secondary button--lg" href="https://github.com/mashharuki/lean-lambda-runtime">View on GitHub</Link>
 </div>
 
