@@ -71,3 +71,6 @@ bootstrap: cdk-build ## Create CDK resources in AWS (requires CDK_ENV=aws://ACCO
 
 deploy: cdk-build ## Deploy the sample to the selected AWS account and region.
 	cd $(CDK) && BUILDX_NO_DEFAULT_ATTESTATIONS=1 npm run deploy
+
+destroy: cdk-build ## Destroy the deployed resources.
+	cd $(CDK) && npm run destroy

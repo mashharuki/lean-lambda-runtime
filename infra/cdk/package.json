@@ -5,6 +5,7 @@
     "build": "tsc",
     "synth": "cdk synth",
     "deploy": "cdk deploy",
+    "destroy": "cdk destroy --force",
     "format": "biome format --write .",
     "lint": "biome check --error-on-warnings ."
   },
