@@ -1,4 +1,3 @@
-import * as path from "node:path";
 import {
   App,
   aws_ecr_assets as assets,
@@ -9,15 +8,21 @@ import {
   aws_logs as logs,
   Stack,
 } from "aws-cdk-lib";
+import * as path from "node:path";
 
 const app = new App();
+// The stack is created in the default account and region of the CLI.
 const stack = new Stack(app, "LeanLambda");
+
+// log group and role 
 const group = new logs.LogGroup(stack, "Logs", {
   retention: logs.RetentionDays.ONE_WEEK,
 });
+
 const role = new iam.Role(stack, "ExecutionRole", {
   assumedBy: new iam.ServicePrincipal("lambda.amazonaws.com"),
 });
+
 // CloudFormation creates the group. The worker only needs to create streams and append records.
 role.addToPolicy(
   new iam.PolicyStatement({
@@ -25,6 +30,8 @@ role.addToPolicy(
     resources: [group.logGroupArn],
   }),
 );
+
+// Lambda function
 const fn = new lambda.DockerImageFunction(stack, "Hello", {
   code: lambda.DockerImageCode.fromImageAsset(
     path.resolve(__dirname, "../../.."),
@@ -53,5 +60,9 @@ const fn = new lambda.DockerImageFunction(stack, "Hello", {
   role,
   logGroup: group,
 });
+
+// ================================================================
+// Outputs
+// ================================================================
 new CfnOutput(stack, "FunctionName", { value: fn.functionName });
 new CfnOutput(stack, "LogGroupName", { value: group.logGroupName });
