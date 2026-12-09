@@ -56,7 +56,8 @@ const fn = new lambda.DockerImageFunction(stack, "Hello", {
   ),
   architecture: lambda.Architecture.X86_64,
   timeout: Duration.seconds(15),
-  memorySize: 256,
+  // The Lean runtime fails to create threads on Lambda at 256-512 MiB (verified working from 768 MiB).
+  memorySize: 1024,
   role,
   logGroup: group,
 });

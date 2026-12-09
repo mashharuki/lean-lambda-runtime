@@ -79,7 +79,7 @@ make bootstrap CDK_ENV=aws://ACCOUNT_ID/REGION
 make deploy
 ```
 
-The stack outputs the function and log group names. It provisions a 256 MiB function with a 15-second timeout and one week of log retention. The bootstrap environment holds the Docker image asset. CI builds and synthesizes locally.
+The stack outputs the function and log group names. It provisions a 1024 MiB function (the Lean runtime aborts with `failed to create thread` on Lambda at 512 MiB or less) with a 15-second timeout and one week of log retention. The bootstrap environment holds the Docker image asset. CI builds and synthesizes locally.
 
 ## Verification and known limitations
 
