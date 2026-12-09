@@ -11,7 +11,7 @@ import Link from '@docusaurus/Link';
 Run typed Lean 4 applications on AWS Lambda with a small custom runtime. Keep application logic, JSON types, and formal proofs in one Lean project.
 
 :::info Prototype
-The runtime has been tested locally with the AWS Lambda Runtime Interface Emulator. AWS-hosted execution has not been verified, and the API may change.
+The runtime has been tested locally with the AWS Lambda Runtime Interface Emulator, and the Hello World sample has run on AWS Lambda (x86_64, 1024 MiB). The API may change.
 :::
 
 <div className="hero-actions">

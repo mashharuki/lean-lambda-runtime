@@ -2,7 +2,7 @@
 
 Bringing Formal Verification to Serverless Computing.
 
-**Project status: prototype.** Hello World has been tested locally with the Lambda Runtime Interface Emulator. AWS-hosted execution is unverified, and the handler API may change before the first release. [Changelog](CHANGELOG.md)
+**Project status: prototype.** Hello World has been tested locally with the Lambda Runtime Interface Emulator and has run on AWS Lambda (x86_64, 1024 MiB). The handler API may change before the first release. [Changelog](CHANGELOG.md)
 
 Run a typed Lean 4 handler on AWS Lambda. This library handles the Runtime API protocol, so an application can keep its business logic and proofs in the same Lean project. The MVP targets **Lean 4.31.0**, **Linux x86_64** and the **Amazon Linux 2023 OS-only Lambda image**.
 

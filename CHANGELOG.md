@@ -18,6 +18,7 @@ This is the initial prototype. The public API and packaging may change before th
 ### Changed
 
 - Limit buffered invocation events to 6 MiB and report EventTooLarge for oversized events. The curl transport requires curl 8.4 or newer for unknown-length transfers.
+- Confirm that the Hello World sample runs on AWS Lambda, and add the deploy and invoke results to the CDK quickstart.
 - Raise the sample function to 1024 MiB. At 512 MiB or less the Lean runtime aborts on Lambda with `failed to create thread`, which the 256 MiB local emulator check does not reproduce.
 - Update the CDK library to 2.278.0 and the CLI to 2.1149.0.
 
