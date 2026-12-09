@@ -4,13 +4,16 @@
   "scripts": {
     "build": "tsc",
     "synth": "cdk synth",
-    "deploy": "cdk deploy"
+    "deploy": "cdk deploy",
+    "format": "biome format --write .",
+    "lint": "biome check --error-on-warnings ."
   },
   "dependencies": {
     "aws-cdk-lib": "2.278.0",
     "constructs": "10.5.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@types/node": "22.19.1",
     "aws-cdk": "2.1149.0",
     "typescript": "5.9.3"

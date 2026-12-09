@@ -1,7 +1,12 @@
 import Lake
 open Lake DSL System
 
-package «lean-lambda-runtime»
+package «lean-lambda-runtime» where
+  leanOptions := #[
+    ⟨`linter.all, true⟩,
+    ⟨`linter.missingDocs, false⟩,
+    ⟨`warningAsError, true⟩
+  ]
 
 input_file traceSource where
   path := "AwsLambda/trace.c"

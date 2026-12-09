@@ -24,6 +24,10 @@ make test
 
 This builds Hello World, checks the Lean proofs and runs the executable against a mock Lambda Runtime API. Use `make build` for a build alone or `make help` to list all commands.
 
+## Formatting and linting
+
+With Node.js 24 and npm installed, run `make format` to format CDK TypeScript and JSON. Run `make lint` to check CDK formatting, imports and lint rules, and run Lean's built-in linters. The Lake build treats Lean warnings as errors. Lean editor whitespace settings live in `.editorconfig`.
+
 ## Hello World
 
 ```lean

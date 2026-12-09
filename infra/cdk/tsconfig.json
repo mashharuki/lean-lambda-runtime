@@ -1,1 +1,10 @@
-{"compilerOptions":{"strict":true,"target":"ES2022","module":"commonjs","outDir":"dist","skipLibCheck":true},"include":["app.ts"]}
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "commonjs",
+    "outDir": "dist",
+    "skipLibCheck": true
+  },
+  "include": ["app.ts"]
+}

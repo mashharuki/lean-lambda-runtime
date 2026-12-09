@@ -17,3 +17,5 @@ This is the initial prototype. The public API and packaging may change before th
 
 - Limit buffered invocation events to 6 MiB and report EventTooLarge for oversized events. The curl transport requires curl 8.4 or newer for unknown-length transfers.
 - Update the CDK library to 2.278.0 and the CLI to 2.1149.0.
+
+- Enable Lean lint checks during builds and add Biome formatting and lint checks for CDK.

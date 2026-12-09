@@ -1,7 +1,7 @@
 IMAGE := lean-lambda:local
 CDK := infra/cdk
 
-.PHONY: help build unit proofs integration test image rie run invoke synth check cdk-install cdk-build bootstrap deploy
+.PHONY: help build unit proofs integration test image rie run invoke synth check cdk-install cdk-build bootstrap deploy format lint lint-cdk
 
 help: ## List commands (run from the repository root).
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -13,7 +13,7 @@ unit: ## Run the Lean unit tests.
 	lake exe unit
 
 proofs: build ## Check the lifecycle theorems and their axiom dependencies.
-	lake env lean tests/Proofs.lean
+	lake env lean -Dlinter.all=true -Dlinter.missingDocs=false -DwarningAsError=true tests/Proofs.lean
 
 integration: build ## Exercise the native executable against a local mock Runtime API.
 	python3 tests/integration.py
@@ -42,7 +42,15 @@ cdk-build: cdk-install ## Compile the TypeScript CDK app.
 synth: cdk-build ## Generate the CloudFormation template locally.
 	cd $(CDK) && npm run synth -- --no-lookups --quiet
 
-check: test rie synth ## Run all local checks used by CI.
+format: cdk-install ## Format CDK TypeScript and JSON files.
+	cd $(CDK) && npm run format
+
+lint-cdk: cdk-install ## Check CDK formatting, imports and lint rules.
+	cd $(CDK) && npm run lint
+
+lint: proofs unit lint-cdk ## Run Lean linters and Biome checks.
+
+check: test rie lint-cdk synth ## Run all local checks used by CI.
 
 bootstrap: cdk-build ## Create CDK resources in AWS (requires CDK_ENV=aws://ACCOUNT_ID/REGION).
 	@test -n "$$CDK_ENV" || { echo "Set CDK_ENV=aws://ACCOUNT_ID/REGION" >&2; exit 1; }
