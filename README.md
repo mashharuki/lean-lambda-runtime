@@ -1,1 +1,88 @@
 # lean-lambda-runtime
+
+Bringing Formal Verification to Serverless Computing.
+
+**Project status: prototype.** Hello World has been tested locally with the Lambda Runtime Interface Emulator. AWS-hosted execution is unverified, and the handler API may change before the first release. [Changelog](CHANGELOG.md)
+
+Run a typed Lean 4 handler on AWS Lambda. This library handles the Runtime API protocol, so an application can keep its business logic and proofs in the same Lean project. The MVP targets **Lean 4.31.0**, **Linux x86_64** and the **Amazon Linux 2023 OS-only Lambda image**.
+
+```mermaid
+flowchart LR
+  API[AWS Lambda Runtime API] <-->|HTTP| Curl[curl transport]
+  Curl <--> Loop[Lean invocation loop]
+  Loop -->|context and decoded event| Handler[Typed Lean handler]
+  Handler -->|result or IO error| Loop
+```
+
+## Quick start
+
+From the repository root, use GNU Make, elan (Lean toolchain manager), curl 8.4 or newer and Python 3:
+
+```sh
+make test
+```
+
+This builds Hello World, checks the Lean proofs and runs the executable against a mock Lambda Runtime API. Use `make build` for a build alone or `make help` to list all commands.
+
+## Hello World
+
+```lean
+import AwsLambda
+
+open Lean AwsLambda
+
+structure Request where
+  name : String
+  deriving FromJson
+
+structure Response where
+  message : String
+  deriving ToJson
+
+def handler (req : Request) : IO Response :=
+  pure { message := s!"Hello, {req.name}!" }
+
+def main : IO Unit := Lambda.run handler
+```
+
+The native executable expects AWS_LAMBDA_RUNTIME_API from Lambda or a mock. For one-time initialization and access to the request ID, absolute deadline, invoked ARN and trace ID, use Lambda.runWithInit.
+
+## Run locally with RIE
+
+```sh
+make rie
+```
+
+With Docker running, this builds the x86_64 image and checks warm requests and a 6 MiB event in one emulator with a 256 MiB memory limit. To try the sample interactively, start it with `make run`, then invoke it from a second terminal:
+
+```sh
+make invoke
+# {"message":"Hello, Lean!"}
+```
+
+Stop the foreground emulator with Ctrl-C. To run the full local CI suite, including CDK synthesis, install Node.js 24 with npm and run `make check`.
+
+## Deploy the sample
+
+From the repository root, run `make synth` to install the locked npm dependencies, compile the CDK app and write the CloudFormation template to `infra/cdk/cdk.out/LeanLambda.template.json`.
+
+After deployment has been approved, select the AWS profile and region for the target account and start Docker. Bootstrap the environment once if required, then deploy. These targets create AWS resources:
+
+```sh
+make bootstrap CDK_ENV=aws://ACCOUNT_ID/REGION
+make deploy
+```
+
+The stack outputs the function and log group names. It provisions a 256 MiB function with a 15-second timeout and one week of log retention. The bootstrap environment holds the Docker image asset. CI builds and synthesizes locally.
+
+## Verification and known limitations
+
+Two kernel-checked theorems establish request-ID preservation when the pure model starts responding, and exclude a direct transition from initialization to processing. Both proofs have empty axiom dependencies. The IO implementation, C binding, compiler, curl, network and AWS environment are outside those proofs. [Specification](docs/specification.md)
+
+The MVP processes one complete UTF-8 JSON event at a time. The curl transport stages each body in a temporary file and enforces a 6 MiB download limit. A larger event with a valid request ID receives an EventTooLarge error. Accepted events are decoded in memory. JSON structure and handler allocations also affect peak memory. Fatal process errors and Lambda timeouts can interrupt a handler. A lost POST acknowledgement ends the worker. Delivery and application side effects require application-level idempotency. The MVP supports a host:port Runtime API authority and a single compiled handler per image. ARM64, streaming, production performance and AWS-hosted execution remain unverified.
+
+## Project guide
+
+[Research](docs/research.md) · [Architecture](docs/architecture.md) · [HTTP decision](docs/adr/0001-http.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+Licensed under [Apache-2.0](LICENSE).

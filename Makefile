@@ -1,0 +1,52 @@
+IMAGE := lean-lambda:local
+CDK := infra/cdk
+
+.PHONY: help build unit proofs integration test image rie run invoke synth check cdk-install cdk-build bootstrap deploy
+
+help: ## List commands (run from the repository root).
+	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+
+build: ## Compile the library and native Hello World executable.
+	lake build
+
+unit: ## Run the Lean unit tests.
+	lake exe unit
+
+proofs: build ## Check the lifecycle theorems and their axiom dependencies.
+	lake env lean tests/Proofs.lean
+
+integration: build ## Exercise the native executable against a local mock Runtime API.
+	python3 tests/integration.py
+
+test: unit proofs integration ## Build and run the Lean, proof and mock HTTP checks.
+
+image: ## Build the Linux x86_64 Lambda image.
+	docker build --platform linux/amd64 --provenance=false -t $(IMAGE) .
+
+rie: image ## Build the image and check warm reuse and a 6 MiB event under a 256 MiB limit.
+	./scripts/rie-test.sh $(IMAGE)
+
+run: image ## Start the local emulator on port 9000 (Ctrl-C to stop).
+	docker run --rm --platform linux/amd64 -p 127.0.0.1:9000:8080 $(IMAGE)
+
+invoke: ## Send the sample event to the running local emulator.
+	@curl -fsS -H 'Content-Type: application/json' -d '{"name":"Lean"}' http://127.0.0.1:9000/2015-03-31/functions/function/invocations
+	@echo
+
+cdk-install: ## Install the locked CDK dependencies.
+	cd $(CDK) && npm ci
+
+cdk-build: cdk-install ## Compile the TypeScript CDK app.
+	cd $(CDK) && npm run build
+
+synth: cdk-build ## Generate the CloudFormation template locally.
+	cd $(CDK) && npm run synth -- --no-lookups --quiet
+
+check: test rie synth ## Run all local checks used by CI.
+
+bootstrap: cdk-build ## Create CDK resources in AWS (requires CDK_ENV=aws://ACCOUNT_ID/REGION).
+	@test -n "$$CDK_ENV" || { echo "Set CDK_ENV=aws://ACCOUNT_ID/REGION" >&2; exit 1; }
+	cd $(CDK) && npx --no-install cdk bootstrap "$$CDK_ENV"
+
+deploy: cdk-build ## Deploy the sample to the selected AWS account and region.
+	cd $(CDK) && BUILDX_NO_DEFAULT_ATTESTATIONS=1 npm run deploy

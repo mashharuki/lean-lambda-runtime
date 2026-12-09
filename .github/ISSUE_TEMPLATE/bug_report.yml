@@ -1,0 +1,26 @@
+name: Bug report
+description: Report unexpected behavior in the runtime, example, or tooling.
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic events and redact credentials and trace values. For suspected vulnerabilities, follow the repository's SECURITY.md.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest sample or Make command that shows the problem.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the commit or version, OS, CPU architecture, and where you ran the code.
+      placeholder: e.g. commit abc1234, macOS arm64, Docker with the x86_64 Lambda emulator

@@ -1,0 +1,12 @@
+.lake/
+.serena/
+.aws/
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+cdk.out/
+dist/
+__pycache__/
+.DS_Store

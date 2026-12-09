@@ -1,0 +1,10 @@
+**
+!lakefile.lean
+!lean-toolchain
+!lake-manifest.json
+!AwsLambda.lean
+!AwsLambda/
+!AwsLambda/**
+!examples/
+!examples/**
+!LICENSE

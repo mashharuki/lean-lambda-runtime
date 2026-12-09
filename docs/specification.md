@@ -1,0 +1,11 @@
+# Invocation specification
+
+Initialization obtains a trusted HTTP authority and prepares the handler. A preparation failure reports init/error once if the authority is usable. An unavailable endpoint or a polling failure ends the process. A successful poll needs one safe request ID. Once identified, invalid metadata, invalid JSON, type errors and catchable handler failures produce an invocation error. Successful serialization produces a response. Only an accepted terminal POST permits another poll. A failed POST ends the process because the peer may already have accepted it.
+
+The pure transition relation in AwsLambda/Verification describes initialization, polling, processing, responding (success or error), acknowledgement, failure and termination. Its ID preservation theorem concerns a transition from processing to responding. An assumption is that the processing state carries the ID supplied by the poll. The relation models one sequential worker. The kernel checks the theorem independently of tests. The IO loop follows the same sequencing by construction and tests exercise its traces. A refinement proof linking the IO program to the model remains open.
+
+Liveness, network delivery, distributed exactly-once processing and correctness of user handlers are outside the theorem. Trust boundaries include Lean's kernel and compiler, generated C, POSIX environment operations, curl, the OS, the configured AWS endpoint, and AWS orchestration.
+
+The second checked theorem rules out a direct initializing-to-processing transition. Both proofs use constructor elimination. History-level uniqueness, exclusive success/error outcomes, acquisition before actual handler execution, IO refinement and eventual recovery are future proof obligations. Acknowledgement leads back to waiting in the model. The integration test demonstrates recovery on the sequence valid, invalid, valid.
+
+The event limit is 6,291,456 bytes inclusive, counted before UTF-8 and JSON decoding. An oversized event with valid metadata produces EventTooLarge. An oversized POST acknowledgement is a fatal transport error. The byte limit bounds input buffering. JSON parsing and application allocations have separate memory requirements.

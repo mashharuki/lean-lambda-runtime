@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to the runtime or developer experience.
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: What are you trying to do?
+      description: Describe your use case and the limitation you encounter today.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would success look like?
+      description: A small handler example, expected result, or property you want to verify can help.
+    validations:
+      required: true

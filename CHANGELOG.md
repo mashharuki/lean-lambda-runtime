@@ -1,0 +1,19 @@
+# Changelog
+
+## Unreleased
+
+This is the initial prototype. The public API and packaging may change before the first release.
+
+### Added
+
+- Typed Lean handlers with JSON decoding and encoding, per-invocation metadata, and one-time initialization.
+- A sequential Runtime API loop with separate initialization and invocation error reporting. A failed terminal POST ends the worker.
+- Two kernel-checked properties of the lifecycle model covering request ID preservation and the initial state transition.
+- A Hello World sample, an x86_64 Amazon Linux 2023 container image and a CDK stack for manual deployment.
+- Make targets for local development and CI, including mock HTTP tests, emulator invocations and CDK synthesis.
+- GitHub issue forms for bug reports and feature requests, and a pull request template for changes and verification results.
+
+### Changed
+
+- Limit buffered invocation events to 6 MiB and report EventTooLarge for oversized events. The curl transport requires curl 8.4 or newer for unknown-length transfers.
+- Update the CDK library to 2.278.0 and the CLI to 2.1149.0.
