@@ -57,7 +57,7 @@ The native executable expects AWS_LAMBDA_RUNTIME_API from Lambda or a mock. For 
 make rie
 ```
 
-With Docker running, this builds the x86_64 image and checks warm requests and a 6 MiB event in one emulator with a 256 MiB memory limit. To try the sample interactively, start it with `make run`, then invoke it from a second terminal:
+With Docker running, this builds the x86_64 image and checks warm requests and a 6 MiB event in one emulator with a 256 MiB memory limit. This is a local check: it does not reproduce the Lambda sandbox, and the same image aborts on Lambda at 512 MiB or less (see [Verification and known limitations](#verification-and-known-limitations)). To try the sample interactively, start it with `make run`, then invoke it from a second terminal:
 
 ```sh
 make invoke
@@ -79,13 +79,15 @@ make bootstrap CDK_ENV=aws://ACCOUNT_ID/REGION
 make deploy
 ```
 
+After deployment, run `make invoke-aws` to call the function with the sample event and print the response.
+
 The stack outputs the function and log group names. It provisions a 1024 MiB function (the Lean runtime aborts with `failed to create thread` on Lambda at 512 MiB or less) with a 15-second timeout and one week of log retention. The bootstrap environment holds the Docker image asset. CI builds and synthesizes locally.
 
 ## Verification and known limitations
 
 Two kernel-checked theorems establish request-ID preservation when the pure model starts responding, and exclude a direct transition from initialization to processing. Both proofs have empty axiom dependencies. The IO implementation, C binding, compiler, curl, network and AWS environment are outside those proofs. [Specification](website/docs/specification.md)
 
-The MVP processes one complete UTF-8 JSON event at a time. The curl transport stages each body in a temporary file and enforces a 6 MiB download limit. A larger event with a valid request ID receives an EventTooLarge error. Accepted events are decoded in memory. JSON structure and handler allocations also affect peak memory. Fatal process errors and Lambda timeouts can interrupt a handler. A lost POST acknowledgement ends the worker. Delivery and application side effects require application-level idempotency. The MVP supports a host:port Runtime API authority and a single compiled handler per image. ARM64, streaming, production performance and AWS-hosted execution remain unverified.
+The MVP processes one complete UTF-8 JSON event at a time. The curl transport stages each body in a temporary file and enforces a 6 MiB download limit. A larger event with a valid request ID receives an EventTooLarge error. Accepted events are decoded in memory. JSON structure and handler allocations also affect peak memory. Fatal process errors and Lambda timeouts can interrupt a handler. A lost POST acknowledgement ends the worker. Delivery and application side effects require application-level idempotency. The MVP supports a host:port Runtime API authority and a single compiled handler per image. The Hello World image ran successfully on Lambda at 768 MiB and above and aborted with `failed to create thread` at 512 MiB and below. The lower bound lies between 512 and 768 MiB, and the cause inside the Lean runtime is not identified. `make rie` runs under a 256 MiB container limit and passes, so it cannot detect this. ARM64, streaming and production performance remain unverified.
 
 ## Project guide
 

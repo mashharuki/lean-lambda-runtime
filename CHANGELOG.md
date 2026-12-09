@@ -13,10 +13,12 @@ This is the initial prototype. The public API and packaging may change before th
 - A CDK quickstart for deploying, invoking and removing the Hello World stack, plus a new documentation logo and favicon.
 - Make targets for local development and CI, including mock HTTP tests, emulator invocations and CDK synthesis.
 - GitHub issue forms for bug reports and feature requests, and a pull request template for changes and verification results.
+- `make invoke-aws` to invoke the deployed sample function and print its response.
 
 ### Changed
 
 - Limit buffered invocation events to 6 MiB and report EventTooLarge for oversized events. The curl transport requires curl 8.4 or newer for unknown-length transfers.
+- Raise the sample function to 1024 MiB. At 512 MiB or less the Lean runtime aborts on Lambda with `failed to create thread`, which the 256 MiB local emulator check does not reproduce.
 - Update the CDK library to 2.278.0 and the CLI to 2.1149.0.
 
 - Enable Lean lint checks during builds and add Biome formatting and lint checks for CDK.

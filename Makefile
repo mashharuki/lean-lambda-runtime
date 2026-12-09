@@ -2,7 +2,7 @@ IMAGE := lean-lambda:local
 CDK := infra/cdk
 SITE := website
 
-.PHONY: help build unit proofs integration test image rie run invoke synth check cdk-install cdk-build bootstrap deploy format lint lint-cdk site-install site-dev site-build site-serve
+.PHONY: help build unit proofs integration test image rie run invoke invoke-aws synth check cdk-install cdk-build bootstrap deploy format lint lint-cdk site-install site-dev site-build site-serve
 
 help: ## List commands (run from the repository root).
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -33,6 +33,13 @@ run: image ## Start the local emulator on port 9000 (Ctrl-C to stop).
 invoke: ## Send the sample event to the running local emulator.
 	@curl -fsS -H 'Content-Type: application/json' -d '{"name":"Lean"}' http://127.0.0.1:9000/2015-03-31/functions/function/invocations
 	@echo
+
+invoke-aws: ## Invoke the deployed function with the sample event (requires AWS credentials).
+	@fn=$$(aws cloudformation describe-stacks --stack-name LeanLambda \
+	  --query "Stacks[0].Outputs[?OutputKey=='FunctionName'].OutputValue | [0]" --output text) && \
+	out=$$(mktemp) && \
+	aws lambda invoke --function-name "$$fn" --cli-binary-format raw-in-base64-out \
+	  --payload '{"name":"Lean"}' "$$out" && cat "$$out" && echo && rm -f "$$out"
 
 cdk-install: ## Install the locked CDK dependencies.
 	cd $(CDK) && npm ci
