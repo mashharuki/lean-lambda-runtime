@@ -25,7 +25,7 @@ const config: Config = {
       title: "Lean Lambda Runtime",
       logo: { alt: "Lean Lambda Runtime", src: "img/logo.svg" },
       items: [
-        { to: "/docs/intro", label: "Documentation", position: "left" },
+        { to: "/docs/", label: "Documentation", position: "left" },
         { to: "/docs/architecture", label: "Architecture", position: "left" },
         { href: "https://github.com/mashharuki/lean-lambda-runtime", label: "GitHub", position: "right" },
       ],
@@ -34,7 +34,7 @@ const config: Config = {
       style: "dark",
       links: [
         { title: "Documentation", items: [
-          { label: "Quick start", to: "/docs/intro" },
+          { label: "Quick start", to: "/docs/" },
           { label: "Specification", to: "/docs/specification" },
           { label: "Roadmap", to: "/docs/roadmap" },
         ] },
@@ -45,7 +45,6 @@ const config: Config = {
       ],
       copyright: "Copyright © 2026 lean-lambda-runtime contributors. Apache-2.0.",
     },
-    prism: { additionalLanguages: ["lean"] },
   },
 };
 
