@@ -1,3 +1,4 @@
+import * as path from "node:path";
 import {
   App,
   aws_ecr_assets as assets,
@@ -8,13 +9,12 @@ import {
   aws_logs as logs,
   Stack,
 } from "aws-cdk-lib";
-import * as path from "node:path";
 
 const app = new App();
 // The stack is created in the default account and region of the CLI.
 const stack = new Stack(app, "LeanLambda");
 
-// log group and role 
+// log group and role
 const group = new logs.LogGroup(stack, "Logs", {
   retention: logs.RetentionDays.ONE_WEEK,
 });

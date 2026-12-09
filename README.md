@@ -1,4 +1,8 @@
+![](./website/static/img/lean-lambda-banner-16x9.png)
+
 # lean-lambda-runtime
+
+[![CI](https://github.com/mashharuki/lean-lambda-runtime/actions/workflows/ci.yml/badge.svg)](https://github.com/mashharuki/lean-lambda-runtime/actions/workflows/ci.yml)
 
 Bringing Formal Verification to Serverless Computing.
 
