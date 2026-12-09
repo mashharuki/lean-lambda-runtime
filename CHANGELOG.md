@@ -19,3 +19,5 @@ This is the initial prototype. The public API and packaging may change before th
 - Update the CDK library to 2.278.0 and the CLI to 2.1149.0.
 
 - Enable Lean lint checks during builds and add Biome formatting and lint checks for CDK.
+
+- Add a Docusaurus project website with documentation pages and a GitHub Pages deployment workflow.

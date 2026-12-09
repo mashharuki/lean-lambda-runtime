@@ -1,7 +1,8 @@
 IMAGE := lean-lambda:local
 CDK := infra/cdk
+SITE := website
 
-.PHONY: help build unit proofs integration test image rie run invoke synth check cdk-install cdk-build bootstrap deploy format lint lint-cdk
+.PHONY: help build unit proofs integration test image rie run invoke synth check cdk-install cdk-build bootstrap deploy format lint lint-cdk site-install site-dev site-build site-serve
 
 help: ## List commands (run from the repository root).
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -49,6 +50,18 @@ lint-cdk: cdk-install ## Check CDK formatting, imports and lint rules.
 	cd $(CDK) && npm run lint
 
 lint: proofs unit lint-cdk ## Run Lean linters and Biome checks.
+
+site-install: ## Install the locked Docusaurus dependencies.
+	cd $(SITE) && npm ci
+
+site-dev: site-install ## Start the Docusaurus development server.
+	cd $(SITE) && npm start
+
+site-build: site-install ## Build the static GitHub Pages site.
+	cd $(SITE) && npm run build
+
+site-serve: site-build ## Serve the production site locally.
+	cd $(SITE) && npm run serve
 
 check: test rie lint-cdk synth ## Run all local checks used by CI.
 

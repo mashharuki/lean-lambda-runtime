@@ -81,12 +81,23 @@ The stack outputs the function and log group names. It provisions a 256 MiB func
 
 ## Verification and known limitations
 
-Two kernel-checked theorems establish request-ID preservation when the pure model starts responding, and exclude a direct transition from initialization to processing. Both proofs have empty axiom dependencies. The IO implementation, C binding, compiler, curl, network and AWS environment are outside those proofs. [Specification](docs/specification.md)
+Two kernel-checked theorems establish request-ID preservation when the pure model starts responding, and exclude a direct transition from initialization to processing. Both proofs have empty axiom dependencies. The IO implementation, C binding, compiler, curl, network and AWS environment are outside those proofs. [Specification](website/docs/specification.md)
 
 The MVP processes one complete UTF-8 JSON event at a time. The curl transport stages each body in a temporary file and enforces a 6 MiB download limit. A larger event with a valid request ID receives an EventTooLarge error. Accepted events are decoded in memory. JSON structure and handler allocations also affect peak memory. Fatal process errors and Lambda timeouts can interrupt a handler. A lost POST acknowledgement ends the worker. Delivery and application side effects require application-level idempotency. The MVP supports a host:port Runtime API authority and a single compiled handler per image. ARM64, streaming, production performance and AWS-hosted execution remain unverified.
 
 ## Project guide
 
-[Research](docs/research.md) · [Architecture](docs/architecture.md) · [HTTP decision](docs/adr/0001-http.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Research](website/docs/research.md) · [Architecture](website/docs/architecture.md) · [HTTP decision](website/docs/adr/0001-http.md) · [Roadmap](website/docs/roadmap.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Licensed under [Apache-2.0](LICENSE).
+
+
+## Project website
+
+The Docusaurus site uses the README for its introduction and examples, and publishes the design documents from `website/docs/`. Install Node.js 24 and run the development server from the repository root:
+
+```sh
+make site-dev
+```
+
+Build the static site with `make site-build`. GitHub Actions publishes it when changes reach `main`. In the repository settings, enable **Pages** with **GitHub Actions** as the build and deployment source. The site URL is `https://mashharuki.github.io/lean-lambda-runtime/`.
