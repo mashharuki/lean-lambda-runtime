@@ -25,6 +25,19 @@ lean_exe hello where
   srcDir := "examples/hello-world"
   root := `Main
 
+@[default_target]
+lean_exe apigateway where
+  srcDir := "examples/apigateway-lambda"
+  root := `ApiGateway
+
+lean_lib DynamoDb where
+  srcDir := "examples/apigateway-lambda-dynamodb"
+
+@[default_target]
+lean_exe itemapi where
+  srcDir := "examples/apigateway-lambda-dynamodb"
+  root := `ItemApi
+
 lean_exe unit where
   srcDir := "tests"
   root := `Unit

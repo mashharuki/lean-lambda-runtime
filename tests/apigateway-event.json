@@ -1,0 +1,23 @@
+{
+  "version": "2.0",
+  "routeKey": "GET /hello",
+  "rawPath": "/hello",
+  "rawQueryString": "name=Lambda",
+  "headers": {
+    "host": "example.execute-api.us-east-1.amazonaws.com"
+  },
+  "queryStringParameters": {
+    "name": "Lambda"
+  },
+  "requestContext": {
+    "http": {
+      "method": "GET",
+      "path": "/hello",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "192.0.2.1",
+      "userAgent": "curl"
+    },
+    "stage": "$default"
+  },
+  "isBase64Encoded": false
+}

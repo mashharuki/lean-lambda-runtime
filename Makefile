@@ -1,20 +1,23 @@
 IMAGE := lean-lambda:local
-CDK := infra/cdk
+LEAN := lean
+INFRA := infra
+CDK_WORKSPACES = $(if $(CDK_PROJECT),--workspace=$(CDK_PROJECT),--workspaces)
+CDK_DEPLOY_WORKSPACE = --workspace=$(or $(CDK_PROJECT),hello-world)
 SITE := website
 
-.PHONY: help build unit proofs integration test image rie run invoke invoke-aws synth check cdk-install cdk-build bootstrap deploy format lint lint-cdk site-install site-dev site-build site-serve
+.PHONY: help build unit proofs integration test image rie run invoke invoke-aws synth check cdk-install cdk-build bootstrap deploy destroy format lint lint-cdk site-install site-dev site-build site-serve
 
 help: ## List commands (run from the repository root).
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-build: ## Compile the library and native Hello World executable.
-	lake build
+build: ## Compile the library and native sample executables.
+	cd $(LEAN) && lake build
 
 unit: ## Run the Lean unit tests.
-	lake exe unit
+	cd $(LEAN) && lake exe unit
 
 proofs: build ## Check the lifecycle theorems and their axiom dependencies.
-	lake env lean -Dlinter.all=true -Dlinter.missingDocs=false -DwarningAsError=true tests/Proofs.lean
+	cd $(LEAN) && lake env lean -Dlinter.all=true -Dlinter.missingDocs=false -DwarningAsError=true tests/Proofs.lean
 
 integration: build ## Exercise the native executable against a local mock Runtime API.
 	python3 tests/integration.py
@@ -42,19 +45,19 @@ invoke-aws: ## Invoke the deployed function with the sample event (requires AWS 
 	  --payload '{"name":"Lean"}' "$$out" && cat "$$out" && echo && rm -f "$$out"
 
 cdk-install: ## Install the locked CDK dependencies.
-	cd $(CDK) && npm ci
+	cd $(INFRA) && npm ci
 
-cdk-build: cdk-install ## Compile the TypeScript CDK app.
-	cd $(CDK) && npm run build
+cdk-build: cdk-install ## Compile all CDK projects (or CDK_PROJECT).
+	cd $(INFRA) && npm run build $(CDK_WORKSPACES)
 
-synth: cdk-build ## Generate the CloudFormation template locally.
-	cd $(CDK) && npm run synth -- --no-lookups --quiet
+synth: cdk-build ## Generate CloudFormation templates locally (or select CDK_PROJECT).
+	cd $(INFRA) && npm run synth $(CDK_WORKSPACES) -- --no-lookups --quiet
 
 format: cdk-install ## Format CDK TypeScript and JSON files.
-	cd $(CDK) && npm run format
+	cd $(INFRA) && npm run format
 
 lint-cdk: cdk-install ## Check CDK formatting, imports and lint rules.
-	cd $(CDK) && npm run lint
+	cd $(INFRA) && npm run lint
 
 lint: proofs unit lint-cdk ## Run Lean linters and Biome checks.
 
@@ -72,12 +75,14 @@ site-serve: site-build ## Serve the production site locally.
 
 check: test rie lint-cdk synth ## Run all local checks used by CI.
 
-bootstrap: cdk-build ## Create CDK resources in AWS (requires CDK_ENV=aws://ACCOUNT_ID/REGION).
+bootstrap: cdk-install ## Create CDK resources in AWS (requires CDK_ENV=aws://ACCOUNT_ID/REGION).
 	@test -n "$$CDK_ENV" || { echo "Set CDK_ENV=aws://ACCOUNT_ID/REGION" >&2; exit 1; }
-	cd $(CDK) && npx --no-install cdk bootstrap "$$CDK_ENV"
+	cd $(INFRA) && npm exec $(CDK_DEPLOY_WORKSPACE) -- cdk bootstrap "$$CDK_ENV"
 
-deploy: cdk-build ## Deploy the sample to the selected AWS account and region.
-	cd $(CDK) && BUILDX_NO_DEFAULT_ATTESTATIONS=1 npm run deploy
+deploy: cdk-install ## Deploy CDK_PROJECT to AWS (defaults to hello-world).
+	cd $(INFRA) && npm run build $(CDK_DEPLOY_WORKSPACE)
+	cd $(INFRA) && BUILDX_NO_DEFAULT_ATTESTATIONS=1 npm run deploy $(CDK_DEPLOY_WORKSPACE)
 
-destroy: cdk-build ## Destroy the deployed resources.
-	cd $(CDK) && npm run destroy
+destroy: cdk-install ## Destroy the deployed CDK_PROJECT (defaults to hello-world).
+	cd $(INFRA) && npm run build $(CDK_DEPLOY_WORKSPACE)
+	cd $(INFRA) && npm run destroy $(CDK_DEPLOY_WORKSPACE)

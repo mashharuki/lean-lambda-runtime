@@ -28,6 +28,8 @@ make test
 
 This builds Hello World, checks the Lean proofs and runs the executable against a mock Lambda Runtime API. Use `make build` for a build alone or `make help` to list all commands.
 
+The Lake project is in `lean/`, with the runtime in `lean/AwsLambda/`, sample handlers in `lean/examples/`, and Lean tests and proof checks in `lean/tests/`. Run Lake commands from `lean/` and Make commands from the repository root.
+
 ## Formatting and linting
 
 With Node.js 24 and npm installed, run `make format` to format CDK TypeScript and JSON. Run `make lint` to check CDK formatting, imports and lint rules, and run Lean's built-in linters. The Lake build treats Lean warnings as errors. Lean editor whitespace settings live in `.editorconfig`.
@@ -70,11 +72,25 @@ make invoke
 
 Stop the foreground emulator with Ctrl-C. To run the full local CI suite, including CDK synthesis, install Node.js 24 with npm and run `make check`.
 
+## API Gateway example
+
+The API Gateway sample connects `GET /hello` on an HTTP API to a [Lean handler](lean/examples/apigateway-lambda/ApiGateway.lean) using a payload 2.0 proxy integration. See the [local checks and AWS smoke test](website/docs/cdk-quickstart.md#api-gateway-and-lean-lambda).
+
+The [DynamoDB sample](website/docs/cdk-quickstart.md#read-and-write-items-in-dynamodb) exposes public `PUT /items/{id}` and `GET /items/{id}` routes. Its Lean handler calls DynamoDB using HTTPS and curl's AWS Signature Version 4 support.
+
 ## Deploy the sample
 
 See the [CDK quickstart](website/docs/cdk-quickstart.md) for AWS setup, invocation, and cleanup.
 
-From the repository root, run `make synth` to install the locked npm dependencies, compile the CDK app and write the CloudFormation template to `infra/cdk/cdk.out/LeanLambda.template.json`.
+The three CDK projects share one npm lockfile in `infra/`. From the repository root, run `make synth` to build and synthesize all three projects. Each writes its template to its own `cdk.out/` directory.
+
+| CDK project | Stack |
+| --- | --- |
+| [Hello World](infra/hello-world/) | `LeanLambda` |
+| [API Gateway and Lean Lambda](infra/apigateway-lambda/) | `LeanApiGateway` |
+| [API Gateway, Lean Lambda and DynamoDB](infra/apigateway-lambda-dynamodb/) | `LeanApiGatewayDynamoDb` |
+
+Set `CDK_PROJECT` to a directory name to build, synthesize, or deploy one project. For example, run `make synth CDK_PROJECT=apigateway-lambda`. Deployment defaults to Hello World.
 
 After deployment has been approved, select the AWS profile and region for the target account and start Docker. Bootstrap the environment once if required, then deploy. These targets create AWS resources:
 

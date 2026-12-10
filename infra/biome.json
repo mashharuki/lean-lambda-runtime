@@ -3,10 +3,10 @@
   "files": {
     "includes": [
       "**/*.ts",
-      "*.json",
+      "**/*.json",
       "!package-lock.json",
-      "!!dist",
-      "!!cdk.out"
+      "!!**/dist",
+      "!!**/cdk.out"
     ]
   },
   "formatter": {

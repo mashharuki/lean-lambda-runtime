@@ -28,13 +28,13 @@ export AWS_DEFAULT_REGION="$AWS_REGION"
 aws sts get-caller-identity
 ```
 
-Install the locked dependencies, build the CDK app, and synthesize the CloudFormation template locally.
+Install the locked dependencies, build the Hello World CDK app, and synthesize its CloudFormation template locally.
 
 ```sh
-make synth
+make synth CDK_PROJECT=hello-world
 ```
 
-Review `infra/cdk/cdk.out/LeanLambda.template.json`, including the Lambda execution role and its CloudWatch Logs permissions.
+Review `infra/hello-world/cdk.out/LeanLambda.template.json`, including the Lambda execution role and its CloudWatch Logs permissions.
 
 If CDK has yet to bootstrap this account and region, run the following. Bootstrapping creates the shared `CDKToolkit` stack, including the Amazon ECR repository used to publish the image. [AWS CDK bootstrapping guide](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-env.html)
 
@@ -73,8 +73,8 @@ if function_name="$(aws cloudformation describe-stacks \
     --function-name "$function_name" \
     --cli-binary-format raw-in-base64-out \
     --payload '{"name":"Lean"}' \
-    infra/cdk/cdk.out/hello-response.json &&
-  cat infra/cdk/cdk.out/hello-response.json
+    infra/hello-world/cdk.out/hello-response.json &&
+  cat infra/hello-world/cdk.out/hello-response.json
 fi
 ```
 
@@ -93,5 +93,106 @@ On success, the CLI metadata shows `"StatusCode": 200` without a `FunctionError`
 Confirm deletion of the sample stack when CDK prompts. CloudFormation removes the function and its role. The stack retains its CloudWatch log group, and the shared `CDKToolkit` stack and its ECR image remain. If you no longer need the retained logs, delete the group listed in the `LogGroupName` stack output after destroying the sample.
 
 ```sh
-(cd infra/cdk && npx --no-install cdk destroy LeanLambda)
+(cd infra/hello-world && npx --no-install cdk destroy LeanLambda)
+```
+
+## API Gateway and Lean Lambda
+
+The `LeanApiGateway` stack exposes `GET /hello` through an HTTP API. API Gateway sends the request to the [Lean handler](../../lean/examples/apigateway-lambda/ApiGateway.lean) using a Lambda proxy integration with payload format 2.0. The handler uses `Lean` when the `name` query parameter is omitted and returns HTTP 400 when the name is blank. [AWS payload format documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html)
+
+### Local verification
+
+```sh
+make integration
+make synth CDK_PROJECT=apigateway-lambda
+```
+
+The integration test runs the Lean executable against a mock Lambda Runtime API and checks the proxy response. Synthesis writes the gateway configuration and permissions to `infra/apigateway-lambda/cdk.out/LeanApiGateway.template.json`.
+
+Build the image and start the Lambda Runtime Interface Emulator in one terminal.
+
+```sh
+docker build --platform linux/amd64 --provenance=false \
+  --build-arg LEAN_EXECUTABLE=apigateway -t lean-lambda:apigateway .
+docker run --rm --platform linux/amd64 -p 127.0.0.1:9001:8080 lean-lambda:apigateway
+```
+
+From a second terminal, send the sample HTTP API event. Expect a proxy response with status code 200 and the string body `{"message":"Hello, Lambda!"}`. Stop the emulator with Ctrl-C after the check.
+
+```sh
+curl -fsS --json @tests/apigateway-event.json \
+  http://127.0.0.1:9001/2015-03-31/functions/function/invocations
+```
+
+### AWS smoke test
+
+Use the AWS environment selected above. After approval to deploy, create the sample stack. This creates a public, unauthenticated endpoint.
+
+```sh
+make deploy CDK_PROJECT=apigateway-lambda
+```
+
+The first two requests should return HTTP 200 with `{"message":"Hello, Lean!"}` and `{"message":"Hello, Lambda!"}`, respectively. The third should return HTTP 400.
+
+```sh
+if hello_url="$(aws cloudformation describe-stacks --stack-name LeanApiGateway \
+  --query "Stacks[0].Outputs[?OutputKey=='HelloUrl'].OutputValue | [0]" --output text)"; then
+  curl -i "$hello_url"
+  curl -i --get --data-urlencode 'name=Lambda' "$hello_url"
+  curl -i --get --data-urlencode 'name= ' "$hello_url"
+fi
+```
+
+Remove the stack when finished. The stack retains the CloudWatch log group listed in the `LogGroupName` output.
+
+```sh
+(cd infra/apigateway-lambda && npx --no-install cdk destroy LeanApiGateway)
+```
+
+## Read and write items in DynamoDB
+
+The `LeanApiGatewayDynamoDb` stack connects two public HTTP API routes to the [Lean item handler](../../lean/examples/apigateway-lambda-dynamodb/ItemApi.lean). Anyone with the endpoint URL can read or overwrite demo items.
+
+| Route | Result |
+| --- | --- |
+| `PUT /items/{id}` with `{"value":"Hello from Lean"}` | Stores or replaces the item and responds with HTTP 200. |
+| `GET /items/{id}` | Returns the stored item with HTTP 200, or HTTP 404 if it does not exist. |
+
+The ID is the table's string partition key. The handler accepts JSON text with a string value of up to 16 KiB. It uses a strongly consistent read so a GET can immediately follow a successful PUT. The Lambda execution role permits only `GetItem` and `PutItem` on the sample table. The Lean client uses curl to sign its HTTPS requests with the execution role's temporary credentials. [DynamoDB API and request signing](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html)
+
+### Run the local checks
+
+```sh
+make integration
+make synth CDK_PROJECT=apigateway-lambda-dynamodb
+```
+
+The integration test runs the Lean executable against a mock Lambda Runtime API and a DynamoDB test double. It checks the item round trip, request format, validation and error responses. Review the synthesized IAM policies and routes in `infra/apigateway-lambda-dynamodb/cdk.out/LeanApiGatewayDynamoDb.template.json`.
+
+### Verify on AWS
+
+Use the AWS profile and region selected above. After approval to deploy, create or update the sample stack.
+
+```sh
+make deploy CDK_PROJECT=apigateway-lambda-dynamodb
+```
+
+Run the smoke test in Bash or Zsh. Both calls should return `{"id":"demo","value":"Hello from Lean"}`.
+
+```sh
+(
+  set -e
+  items_url="$(aws cloudformation describe-stacks --stack-name LeanApiGatewayDynamoDb \
+    --query "Stacks[0].Outputs[?OutputKey=='ItemsUrl'].OutputValue | [0]" --output text)"
+  curl -fsS --request PUT --json '{"value":"Hello from Lean"}' "$items_url/demo"
+  printf '\n'
+  curl -fsS "$items_url/demo"
+  printf '\n'
+)
+```
+
+Destroy the stack when finished. The stack retains the table and CloudWatch log group listed in the `TableName` and `LogGroupName` outputs.
+
+```sh
+(cd infra/apigateway-lambda-dynamodb && npx --no-install cdk destroy LeanApiGatewayDynamoDb)
 ```

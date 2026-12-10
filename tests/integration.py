@@ -1,17 +1,22 @@
 """Drive the native hello executable against a scripted HTTP Runtime API."""
 import json
 import os
+import shutil
 import subprocess
+import sys
+import tempfile
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-BINARY = Path(__file__).resolve().parents[1] / ".lake/build/bin/hello"
+REPO = Path(__file__).resolve().parents[1]
+BIN_DIR = REPO / "lean/.lake/build/bin"
 ROOT = "/2018-06-01/runtime/invocation/"
 
 
-def run(events, *, post_status=202, disconnect=False, content_length=False, ack_body=b""):
+def run(events, *, executable="hello", post_status=202, disconnect=False, content_length=False,
+        ack_body=b"", extra_env=None):
     calls = []
     events = iter(events)
 
@@ -58,7 +63,8 @@ def run(events, *, post_status=202, disconnect=False, content_length=False, ack_
         thread.start()
         try:
             env = dict(os.environ, AWS_LAMBDA_RUNTIME_API=f"127.0.0.1:{server.server_port}")
-            proc = subprocess.run([BINARY], env=env, capture_output=True, timeout=30)
+            env.update(extra_env or {})
+            proc = subprocess.run([BIN_DIR / executable], env=env, capture_output=True, timeout=30)
         finally:
             server.shutdown()
             thread.join()
@@ -67,6 +73,95 @@ def run(events, *, post_status=202, disconnect=False, content_length=False, ack_
 
 
 class RuntimeTests(unittest.TestCase):
+    def test_dynamodb_item_api(self):
+        item = {"id": "demo", "value": 'Lean says "hello" — こんにちは'}
+
+        def event(method, item_id, body=None, *, encoded=False):
+            return json.dumps({
+                "version": "2.0",
+                "routeKey": f"{method} /items/{{id}}",
+                "pathParameters": {"id": item_id},
+                "body": body,
+                "isBase64Encoded": encoded,
+            }).encode()
+
+        cases = [
+            ("missing", event("GET", "demo"), 404, {"message": "Item not found."}),
+            ("write", event("PUT", "demo", json.dumps({"value": item["value"]})), 200, item),
+            ("read", event("GET", "demo"), 200, item),
+            ("invalid", event("PUT", "demo", '{"value":7}'), 400,
+             {"message": "Send a JSON body with a string value."}),
+            ("encoded", event("PUT", "demo", "e30=", encoded=True), 400,
+             {"message": "Send a JSON body as text."}),
+            ("too-large", event("PUT", "demo", json.dumps({"value": "x" * 16385})), 413,
+             {"message": "Value exceeds 16 KiB."}),
+            ("bad-id", event("GET", "x" * 129), 400,
+             {"message": "Item ID must be between 1 and 128 UTF-8 bytes."}),
+            ("rejected", event("GET", "rejected"), 502, {"message": "Storage request failed."}),
+            ("invalid-reply", event("GET", "invalid-reply"), 502,
+             {"message": "Storage request failed."}),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            stub = Path(directory) / "curl"
+            shutil.copyfile(REPO / "tests/dynamodb-curl-stub.py", stub)
+            stub.chmod(0o755)
+            calls = iter(run(
+                [(name, payload) for name, payload, _, _ in cases],
+                executable="itemapi",
+                extra_env={
+                    "PATH": os.pathsep.join([directory, str(Path(sys.executable).parent), os.environ["PATH"]]),
+                    "REAL_CURL": shutil.which("curl"),
+                    "DYNAMODB_TABLE_NAME": "TestItems",
+                    "AWS_REGION": "us-east-1",
+                    "AWS_ACCESS_KEY_ID": "TEST_ACCESS_KEY",
+                    "AWS_SECRET_ACCESS_KEY": "TEST_SECRET",
+                    "AWS_SESSION_TOKEN": "TEST_TOKEN",
+                },
+            ))
+            self.assertEqual(json.loads((stub.parent / "requests.json").read_text()), [
+                ["GetItem", "demo"], ["PutItem", "demo"], ["GetItem", "demo"],
+                ["GetItem", "rejected"], ["GetItem", "invalid-reply"],
+            ])
+        poll = ("GET", ROOT + "next")
+        for request_id, _, status, body in cases:
+            with self.subTest(request_id=request_id):
+                self.assertEqual(next(calls), poll)
+                method, path, response = next(calls)
+                self.assertEqual((method, path), ("POST", ROOT + request_id + "/response"))
+                self.assertEqual(response["statusCode"], status)
+                self.assertEqual(response["headers"], {"content-type": "application/json"})
+                self.assertIs(response["isBase64Encoded"], False)
+                self.assertEqual(json.loads(response["body"]), body)
+        self.assertEqual(list(calls), [poll])
+
+    def test_http_api_proxy_responses(self):
+        fixture = REPO / "tests/apigateway-event.json"
+        event = json.loads(fixture.read_bytes())
+        cases = [
+            ("named", event, 200, "Hello, Lambda!"),
+            ("default", {key: value for key, value in event.items()
+                         if key != "queryStringParameters"}, 200, "Hello, Lean!"),
+            ("blank", dict(event, queryStringParameters={"name": " "}),
+             400, "The name query parameter must not be blank."),
+            ("version", dict(event, version="1.0"),
+             400, "Expected an HTTP API payload version 2.0."),
+        ]
+        calls = iter(run([(name, json.dumps(payload).encode()) for name, payload, _, _ in cases],
+                         executable="apigateway"))
+        poll = ("GET", ROOT + "next")
+        for request_id, _, status, message in cases:
+            with self.subTest(request_id=request_id):
+                self.assertEqual(next(calls), poll)
+                method, path, response = next(calls)
+                self.assertEqual((method, path), ("POST", ROOT + request_id + "/response"))
+                self.assertEqual(response, {
+                    "statusCode": status,
+                    "headers": {"content-type": "application/json"},
+                    "isBase64Encoded": False,
+                    "body": json.dumps({"message": message}, separators=(",", ":")),
+                })
+        self.assertEqual(list(calls), [poll])
+
     def test_warm_reuse(self):
         calls = run([("first", b'{"name":"Lean"}'), ("bad", b"{"), ("last", b'{"name":"again"}')])
         poll = ("GET", ROOT + "next")

@@ -14,8 +14,13 @@ This is the initial prototype. The public API and packaging may change before th
 - Make targets for local development and CI, including mock HTTP tests, emulator invocations and CDK synthesis.
 - GitHub issue forms for bug reports and feature requests, and a pull request template for changes and verification results.
 - `make invoke-aws` to invoke the deployed sample function and print its response.
+- An API Gateway HTTP API example with a typed Lean handler for `GET /hello`, a CDK stack, and local checks for payload format 2.0.
+- A public item API backed by DynamoDB, with a Lean client for `GetItem` and `PutItem` and a separate CDK stack.
 
 ### Changed
+
+- Move the Lake project, Lean samples, and Lean tests under `lean/`. Make targets still run from the repository root.
+- Split the CDK stacks into three projects under `infra/`. Select a project with `CDK_PROJECT` or run `make synth` to synthesize all three.
 
 - Limit buffered invocation events to 6 MiB and report EventTooLarge for oversized events. The curl transport requires curl 8.4 or newer for unknown-length transfers.
 - Confirm that the Hello World sample runs on AWS Lambda, and add the deploy and invoke results to the CDK quickstart.

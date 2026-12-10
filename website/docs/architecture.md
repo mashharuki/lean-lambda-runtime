@@ -15,4 +15,4 @@ The process may be reused between calls. A user handler can capture resources in
 
 The error envelope contains a static error type and message. The terminal POST occurs outside the handler exception boundary. A lost acknowledgement cannot trigger a second POST from this worker. The service may redeliver an event under its own retry policy.
 
-The build uses lakefile.lean to compile and link the POSIX binding as a library dependency. The public entry point matches the proposed API. The production image uses a pinned AWS base digest and SHA-256-checked Lean distribution. Its final stage contains the native bootstrap and the base image's curl and RIE. The Linux build checks execute permission and dynamic library resolution.
+The build uses `lean/lakefile.lean` to compile and link the POSIX binding as a library dependency. The public entry point matches the proposed API. The production image uses a pinned AWS base digest and SHA-256-checked Lean distribution. Its final stage contains the native bootstrap and the base image's curl and RIE. The Linux build checks execute permission and dynamic library resolution.

@@ -1,6 +1,6 @@
 # Working on lean-lambda-runtime
 
-Bring formally verified Lean applications to Lambda. Keep the handler, Runtime API client, loop and model in Lean. Keep HTTP behind Transport and limit native code to the POSIX trace binding. Infrastructure belongs in infra/cdk.
+Bring formally verified Lean applications to Lambda. Keep the handler, Runtime API client, loop and model in Lean. Keep HTTP behind Transport and limit native code to the POSIX trace binding. Keep each CDK project under infra/.
 
 Use typed data at boundaries, explicit errors, English source and documentation, and small modules. Preserve the documented handler API. Never include secrets, event payloads or raw handler exceptions in diagnostics. Pass external command arguments separately. Keep the target authority and request ID validation ahead of URL construction. Never retry a failed terminal POST.
 

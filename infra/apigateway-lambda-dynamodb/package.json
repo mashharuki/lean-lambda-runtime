@@ -1,0 +1,10 @@
+{
+  "name": "apigateway-lambda-dynamodb",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy",
+    "destroy": "cdk destroy --force"
+  }
+}

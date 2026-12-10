@@ -3,8 +3,7 @@
     "strict": true,
     "target": "ES2022",
     "module": "commonjs",
-    "outDir": "dist",
+    "rootDir": ".",
     "skipLibCheck": true
-  },
-  "include": ["app.ts"]
+  }
 }
