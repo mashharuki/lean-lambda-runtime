@@ -22,3 +22,87 @@ jobs:
         with:
           node-version: '24.20.0'
       - run: make lint-cdk synth
+  sca:
+    name: SCA (Trivy)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    env:
+      TRIVY_VERSION: '0.77.0'
+      TRIVY_SHA256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      # Install the release binary with a pinned checksum instead of a third-party action,
+      # because action tags can be moved (the trivy-action tags were hijacked in March 2026).
+      - name: Install Trivy
+        run: |
+          archive="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/${archive}"
+          echo "${TRIVY_SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" trivy
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      # Report every severity to the Security tab. Development dependencies are included
+      # because the CDK CLI and the documentation build run them.
+      - name: Scan (SARIF)
+        run: >-
+          trivy fs .
+          --scanners vuln,secret,misconfig
+          --include-dev-deps
+          --format sarif
+          --output trivy.sarif
+          --exit-code 0
+      - name: Upload SARIF
+        if: ${{ !cancelled() && hashFiles('trivy.sarif') != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        with:
+          sarif_file: trivy.sarif
+          category: trivy
+      # Fail on HIGH or CRITICAL findings that have a fix available. The documentation site under
+      # website/ is a static build that does not ship with the runtime, and its findings come from
+      # Docusaurus's own dependencies, so they are reported in the SARIF above without failing CI.
+      - name: Fail on fixable HIGH or CRITICAL findings
+        run: >-
+          trivy fs .
+          --scanners vuln,secret,misconfig
+          --include-dev-deps
+          --skip-dirs website
+          --severity HIGH,CRITICAL
+          --ignore-unfixed
+          --exit-code 1
+  sast:
+    name: SAST (Semgrep)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install Semgrep
+        run: pipx install semgrep==1.190.0
+      # Public Semgrep Registry rulesets for the languages in this repository (no login or token).
+      # Semgrep has no Lean support, so the Lean sources are covered by the compiler and proofs only.
+      # The missing-user rule is excluded because Lambda runs container images as its own
+      # least-privileged user (https://docs.aws.amazon.com/lambda/latest/dg/images-create.html).
+      - name: Scan
+        run: >-
+          semgrep scan
+          --config p/default
+          --config p/c
+          --config p/python
+          --config p/typescript
+          --config p/dockerfile
+          --config p/github-actions
+          --metrics=off
+          --exclude-rule dockerfile.security.missing-user.missing-user
+          --sarif-output=semgrep.sarif
+          --error
+      - name: Upload SARIF
+        if: ${{ !cancelled() && hashFiles('semgrep.sarif') != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep

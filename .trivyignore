@@ -1,0 +1,4 @@
+# DS-0002: the Dockerfile has no non-root USER.
+# Lambda runs container images as its own least-privileged Linux user, so the image does not need
+# a USER instruction: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html
+DS-0002
