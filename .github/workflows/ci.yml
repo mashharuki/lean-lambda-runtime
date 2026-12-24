@@ -60,12 +60,15 @@ jobs:
         with:
           sarif_file: trivy.sarif
           category: trivy
-      # Fail on HIGH or CRITICAL findings that have a fix available.
+      # Fail on HIGH or CRITICAL findings that have a fix available. The documentation site under
+      # website/ is a static build that does not ship with the runtime, and its findings come from
+      # Docusaurus's own dependencies, so they are reported in the SARIF above without failing CI.
       - name: Fail on fixable HIGH or CRITICAL findings
         run: >-
           trivy fs .
           --scanners vuln,secret,misconfig
           --include-dev-deps
+          --skip-dirs website
           --severity HIGH,CRITICAL
           --ignore-unfixed
           --exit-code 1
@@ -82,6 +85,8 @@ jobs:
         run: pipx install semgrep==1.190.0
       # Public Semgrep Registry rulesets for the languages in this repository (no login or token).
       # Semgrep has no Lean support, so the Lean sources are covered by the compiler and proofs only.
+      # The missing-user rule is excluded because Lambda runs container images as its own
+      # least-privileged user (https://docs.aws.amazon.com/lambda/latest/dg/images-create.html).
       - name: Scan
         run: >-
           semgrep scan
@@ -92,6 +97,7 @@ jobs:
           --config p/dockerfile
           --config p/github-actions
           --metrics=off
+          --exclude-rule dockerfile.security.missing-user.missing-user
           --sarif-output=semgrep.sarif
           --error
       - name: Upload SARIF
