@@ -30,3 +30,4 @@ This is the initial prototype. The public API and packaging may change before th
 - Enable Lean lint checks during builds and add Biome formatting and lint checks for CDK.
 
 - Add a Docusaurus project website with documentation pages and a GitHub Pages deployment workflow.
+- Add dependency scanning with Trivy (SCA) and static analysis with Semgrep (SAST) to CI. Both report to the Security tab and fail on findings.
