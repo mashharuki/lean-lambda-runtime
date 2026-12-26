@@ -6,8 +6,8 @@ jobs:
   runtime:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+      - uses: actions/checkout@v7.0.1
+      - uses: leanprover/lean-action@v1.7.1
         with:
           lake-package-directory: lean
           auto-config: 'false'
@@ -17,8 +17,8 @@ jobs:
   infrastructure:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '24.20.0'
       - run: make lint-cdk synth
@@ -33,7 +33,7 @@ jobs:
       TRIVY_VERSION: '0.77.0'
       TRIVY_SHA256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@v7.0.1
       # Install the release binary with a pinned checksum instead of a third-party action,
       # because action tags can be moved (the trivy-action tags were hijacked in March 2026).
       - name: Install Trivy
@@ -56,7 +56,7 @@ jobs:
           --exit-code 0
       - name: Upload SARIF
         if: ${{ !cancelled() && hashFiles('trivy.sarif') != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
-        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: trivy.sarif
           category: trivy
@@ -80,7 +80,7 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@v7.0.1
       - name: Install Semgrep
         run: pipx install semgrep==1.190.0
       # Public Semgrep Registry rulesets for the languages in this repository (no login or token).
@@ -102,7 +102,7 @@ jobs:
           --error
       - name: Upload SARIF
         if: ${{ !cancelled() && hashFiles('semgrep.sarif') != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
-        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: semgrep.sarif
           category: semgrep
