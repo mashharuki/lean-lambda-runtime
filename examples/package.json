@@ -1,10 +1,10 @@
 {
-  "name": "lean-lambda-infra",
+  "name": "lean-lambda-examples",
   "private": true,
   "workspaces": [
-    "hello-world",
-    "apigateway-lambda",
-    "apigateway-lambda-dynamodb"
+    "hello-world/infra",
+    "apigateway-lambda/infra",
+    "apigateway-lambda-dynamodb/infra"
   ],
   "scripts": {
     "format": "biome format --write .",

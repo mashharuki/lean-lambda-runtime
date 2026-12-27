@@ -2,7 +2,7 @@
 # Build a copy of the consumer template against this checkout and invoke it in the emulator.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
-template="$repo/templates/hello-world"
+template="$repo/examples/template"
 image=lean-lambda-template:local
 
 cmp "$repo/lean-toolchain" "$template/lean-toolchain" ||
@@ -16,7 +16,7 @@ trap '[ -z "$container" ] || docker rm -f "$container" >/dev/null; rm -rf "$work
 (cd "$template" && tar --exclude=.lake --exclude=node_modules --exclude=dist --exclude=cdk.out -cf - .) |
   tar -xf - -C "$work"
 mkdir "$work/runtime"
-(cd "$repo" && cp -R LICENSE lakefile.lean lake-manifest.json lean-toolchain AwsLambda.lean AwsLambda "$work/runtime/")
+(cd "$repo" && cp -R LICENSE lakefile.lean lake-manifest.json lean-toolchain lean "$work/runtime/")
 
 # Test the code in this checkout instead of the released tag.
 python3 - "$work/lakefile.lean" <<'PYTHON'

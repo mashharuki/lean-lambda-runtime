@@ -33,8 +33,9 @@ export function addSampleFunction(
 
   const fn = new lambda.DockerImageFunction(stack, id, {
     code: lambda.DockerImageCode.fromImageAsset(
-      path.resolve(__dirname, "../../.."),
+      path.resolve(__dirname, "../../../.."),
       {
+        file: "docker/Dockerfile",
         platform: assets.Platform.LINUX_AMD64,
         buildArgs: { LEAN_EXECUTABLE: executable },
         // Stage the same build inputs as a local Docker build.

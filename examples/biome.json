@@ -5,6 +5,7 @@
       "**/*.ts",
       "**/*.json",
       "!package-lock.json",
+      "!!template",
       "!!**/dist",
       "!!**/cdk.out"
     ]

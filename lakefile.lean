@@ -8,7 +8,7 @@ package «lean-lambda-runtime» where
   ]
 
 input_file traceSource where
-  path := "AwsLambda/trace.c"
+  path := "lean/AwsLambda/trace.c"
 
 target traceObject pkg : FilePath := do
   let src ← traceSource.fetch
@@ -17,6 +17,7 @@ target traceObject pkg : FilePath := do
 
 @[default_target]
 lean_lib AwsLambda where
+  srcDir := "lean"
   moreLinkObjs := #[traceObject]
 
 @[default_target]

@@ -4,7 +4,7 @@ Initialization obtains a trusted HTTP authority and prepares the handler. A prep
 
 When a poll carries `Lambda-Runtime-Invocation-Id`, the terminal POST returns it in the same header. A missing, duplicated or unsafe value (empty, over 256 characters or outside visible ASCII) is left out. The pure transition model does not cover this header. The `stepWith` theorems below cover the report that carries it.
 
-The pure transition relation in `AwsLambda/Verification` describes initialization, polling, processing, responding (success or error), acknowledgement, failure and termination. Its ID preservation theorem concerns a transition from processing to responding. An assumption is that the processing state carries the ID supplied by the poll. The relation models one sequential worker. The kernel checks the theorem independently of tests. The IO loop follows the same sequencing by construction and tests exercise its traces. A refinement proof linking the IO program to this transition model remains open. The properties in the next section are stated about the running code instead.
+The pure transition relation in `lean/AwsLambda/Verification` describes initialization, polling, processing, responding (success or error), acknowledgement, failure and termination. Its ID preservation theorem concerns a transition from processing to responding. An assumption is that the processing state carries the ID supplied by the poll. The relation models one sequential worker. The kernel checks the theorem independently of tests. The IO loop follows the same sequencing by construction and tests exercise its traces. A refinement proof linking the IO program to this transition model remains open. The properties in the next section are stated about the running code instead.
 
 Liveness, network delivery, distributed exactly-once processing and correctness of user handlers are outside the theorem. Trust boundaries include Lean's kernel and compiler, generated C, POSIX environment operations, curl, the OS, the configured AWS endpoint, and AWS orchestration.
 
@@ -12,7 +12,7 @@ The second checked theorem rules out a direct initializing-to-processing transit
 
 ## Properties of the running step
 
-`Lambda.step` runs `stepWith` with `IO` effects. `AwsLambda/Verification/Step` proves the following about the same function with effects that record what happens:
+`Lambda.step` runs `stepWith` with `IO` effects. `lean/AwsLambda/Verification/Step` proves the following about the same function with effects that record what happens:
 
 | Theorem | Property |
 | --- | --- |

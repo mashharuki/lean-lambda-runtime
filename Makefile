@@ -1,5 +1,5 @@
 IMAGE := lean-lambda:local
-INFRA := infra
+INFRA := examples
 CDK_WORKSPACES = $(if $(CDK_PROJECT),--workspace=$(CDK_PROJECT),--workspaces)
 CDK_DEPLOY_WORKSPACE = --workspace=$(or $(CDK_PROJECT),hello-world)
 SITE := website
@@ -27,7 +27,7 @@ consumer-test: ## Build a dependent project that has modules of its own.
 test: unit proofs integration consumer-test ## Build and run the Lean, proof and mock HTTP checks.
 
 image: ## Build the Linux x86_64 Lambda image.
-	docker build --platform linux/amd64 --provenance=false -t $(IMAGE) .
+	docker build --platform linux/amd64 --provenance=false -f docker/Dockerfile -t $(IMAGE) .
 
 rie: image ## Build the image and check warm reuse and a 6 MiB event under a 256 MiB limit.
 	./scripts/rie-test.sh $(IMAGE)
@@ -81,7 +81,7 @@ site-serve: site-build ## Serve the production site locally.
 check: test rie template-test lint-cdk synth template-synth ## Run all local checks used by CI.
 
 template-synth: ## Synthesize the consumer template CDK app.
-	cd templates/hello-world/infra && npm ci && npm run build && npm run synth -- --quiet
+	cd examples/template/infra && npm ci && npm run build && npm run synth -- --quiet
 
 bootstrap: cdk-install ## Create CDK resources in AWS (requires CDK_ENV=aws://ACCOUNT_ID/REGION).
 	@test -n "$$CDK_ENV" || { echo "Set CDK_ENV=aws://ACCOUNT_ID/REGION" >&2; exit 1; }

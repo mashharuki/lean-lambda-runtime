@@ -6,7 +6,7 @@ import {
   Stack,
 } from "aws-cdk-lib";
 import type { Construct } from "constructs";
-import { addSampleFunction } from "../sample-function";
+import { addSampleFunction } from "../../sample-function";
 
 export class ApiGatewayDynamoDbStack extends Stack {
   constructor(scope: Construct, id: string) {

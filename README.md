@@ -22,7 +22,7 @@ flowchart LR
 
 ## Quick start
 
-Copy [`templates/hello-world/`](templates/hello-world/) into your project and, with Docker running:
+Copy [`examples/template/`](examples/template/) into your project and, with Docker running:
 
 ```sh
 docker build --platform linux/amd64 --provenance=false -t lean-lambda-hello .
@@ -36,7 +36,7 @@ curl -fsS -d '{"name":"Lean"}' http://127.0.0.1:9000/2015-03-31/functions/functi
 # {"message":"Hello, Lean!"}
 ```
 
-The [template README](templates/hello-world/README.md) covers deployment.
+The [template README](examples/template/README.md) covers deployment.
 
 ## Add to an existing Lake project
 
@@ -59,7 +59,7 @@ make test
 
 This builds Hello World, checks the Lean proofs and runs the executable against a mock Lambda Runtime API. Use `make build` for a build alone or `make help` to list all commands.
 
-The Lake project is at the repository root, with the runtime in `AwsLambda/`, sample handlers in `examples/`, and tests and proof checks in `tests/`. Run Lake and Make commands from the root.
+The Lake project is at the repository root, with the runtime sources in `lean/`, sample handlers in `examples/`, and tests and proof checks in `tests/`. Run Lake and Make commands from the root.
 
 ## Formatting and linting
 
@@ -113,13 +113,13 @@ The [DynamoDB sample](website/docs/cdk-quickstart.md#read-and-write-items-in-dyn
 
 See the [CDK quickstart](website/docs/cdk-quickstart.md) for AWS setup, invocation, and cleanup.
 
-The three CDK projects share one npm lockfile in `infra/`. From the repository root, run `make synth` to build and synthesize all three projects. Each writes its template to its own `cdk.out/` directory.
+The three CDK projects share one npm lockfile in `examples/`. From the repository root, run `make synth` to build and synthesize all three projects. Each writes its template to its own `cdk.out/` directory.
 
 | CDK project | Stack |
 | --- | --- |
-| [Hello World](infra/hello-world/) | `LeanLambda` |
-| [API Gateway and Lean Lambda](infra/apigateway-lambda/) | `LeanApiGateway` |
-| [API Gateway, Lean Lambda and DynamoDB](infra/apigateway-lambda-dynamodb/) | `LeanApiGatewayDynamoDb` |
+| [Hello World](examples/hello-world/infra/) | `LeanLambda` |
+| [API Gateway and Lean Lambda](examples/apigateway-lambda/infra/) | `LeanApiGateway` |
+| [API Gateway, Lean Lambda and DynamoDB](examples/apigateway-lambda-dynamodb/infra/) | `LeanApiGatewayDynamoDb` |
 
 Set `CDK_PROJECT` to a directory name to build, synthesize, or deploy one project. For example, run `make synth CDK_PROJECT=apigateway-lambda`. Deployment defaults to Hello World.
 
@@ -142,7 +142,7 @@ The MVP processes one complete UTF-8 JSON event at a time. The curl transport st
 
 ## Project guide
 
-[Research](website/docs/research.md) · [Architecture](website/docs/architecture.md) · [HTTP decision](website/docs/adr/0001-http.md) · [Roadmap](website/docs/roadmap.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Research](website/docs/research.md) · [Architecture](website/docs/architecture.md) · [HTTP decision](website/docs/adr/0001-http.md) · [Roadmap](website/docs/roadmap.md) · [Contributing](.github/CONTRIBUTING.md) · [Security](.github/SECURITY.md)
 
 Licensed under [Apache-2.0](LICENSE).
 

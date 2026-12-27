@@ -34,7 +34,7 @@ Install the locked dependencies, build the Hello World CDK app, and synthesize i
 make synth CDK_PROJECT=hello-world
 ```
 
-Review `infra/hello-world/cdk.out/LeanLambda.template.json`, including the Lambda execution role and its CloudWatch Logs permissions.
+Review `examples/hello-world/infra/cdk.out/LeanLambda.template.json`, including the Lambda execution role and its CloudWatch Logs permissions.
 
 If CDK has yet to bootstrap this account and region, run the following. Bootstrapping creates the shared `CDKToolkit` stack, including the Amazon ECR repository used to publish the image. [AWS CDK bootstrapping guide](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-env.html)
 
@@ -73,8 +73,8 @@ if function_name="$(aws cloudformation describe-stacks \
     --function-name "$function_name" \
     --cli-binary-format raw-in-base64-out \
     --payload '{"name":"Lean"}' \
-    infra/hello-world/cdk.out/hello-response.json &&
-  cat infra/hello-world/cdk.out/hello-response.json
+    examples/hello-world/infra/cdk.out/hello-response.json &&
+  cat examples/hello-world/infra/cdk.out/hello-response.json
 fi
 ```
 
@@ -93,7 +93,7 @@ On success, the CLI metadata shows `"StatusCode": 200` without a `FunctionError`
 Confirm deletion of the sample stack when CDK prompts. CloudFormation removes the function and its role. The stack retains its CloudWatch log group, and the shared `CDKToolkit` stack and its ECR image remain. If you no longer need the retained logs, delete the group listed in the `LogGroupName` stack output after destroying the sample.
 
 ```sh
-(cd infra/hello-world && npx --no-install cdk destroy LeanLambda)
+(cd examples/hello-world/infra && npx --no-install cdk destroy LeanLambda)
 ```
 
 ## API Gateway and Lean Lambda
@@ -107,7 +107,7 @@ make integration
 make synth CDK_PROJECT=apigateway-lambda
 ```
 
-The integration test runs the Lean executable against a mock Lambda Runtime API and checks the proxy response. Synthesis writes the gateway configuration and permissions to `infra/apigateway-lambda/cdk.out/LeanApiGateway.template.json`.
+The integration test runs the Lean executable against a mock Lambda Runtime API and checks the proxy response. Synthesis writes the gateway configuration and permissions to `examples/apigateway-lambda/infra/cdk.out/LeanApiGateway.template.json`.
 
 Build the image and start the Lambda Runtime Interface Emulator in one terminal.
 
@@ -146,7 +146,7 @@ fi
 Remove the stack when finished. The stack retains the CloudWatch log group listed in the `LogGroupName` output.
 
 ```sh
-(cd infra/apigateway-lambda && npx --no-install cdk destroy LeanApiGateway)
+(cd examples/apigateway-lambda/infra && npx --no-install cdk destroy LeanApiGateway)
 ```
 
 ## Read and write items in DynamoDB
@@ -167,7 +167,7 @@ make integration
 make synth CDK_PROJECT=apigateway-lambda-dynamodb
 ```
 
-The integration test runs the Lean executable against a mock Lambda Runtime API and a DynamoDB test double. It checks the item round trip, request format, validation and error responses. Review the synthesized IAM policies and routes in `infra/apigateway-lambda-dynamodb/cdk.out/LeanApiGatewayDynamoDb.template.json`.
+The integration test runs the Lean executable against a mock Lambda Runtime API and a DynamoDB test double. It checks the item round trip, request format, validation and error responses. Review the synthesized IAM policies and routes in `examples/apigateway-lambda-dynamodb/infra/cdk.out/LeanApiGatewayDynamoDb.template.json`.
 
 ### Verify on AWS
 
@@ -194,5 +194,5 @@ Run the smoke test in Bash or Zsh. Both calls should return `{"id":"demo","value
 Destroy the stack when finished. The stack retains the table and CloudWatch log group listed in the `TableName` and `LogGroupName` outputs.
 
 ```sh
-(cd infra/apigateway-lambda-dynamodb && npx --no-install cdk destroy LeanApiGatewayDynamoDb)
+(cd examples/apigateway-lambda-dynamodb/infra && npx --no-install cdk destroy LeanApiGatewayDynamoDb)
 ```
