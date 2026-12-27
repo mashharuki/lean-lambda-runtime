@@ -87,6 +87,9 @@ jobs:
       # Semgrep has no Lean support, so the Lean sources are covered by the compiler and proofs only.
       # The missing-user rule is excluded because Lambda runs container images as its own
       # least-privileged user (https://docs.aws.amazon.com/lambda/latest/dg/images-create.html).
+      # The mutable-action-tag rule is excluded because .github/workflows/actions.lock records the
+      # commit that each tag runs (https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles).
+      # Run `gh actions-lock` after adding or updating an action; this scan no longer flags it.
       - name: Scan
         run: >-
           semgrep scan
@@ -98,6 +101,7 @@ jobs:
           --config p/github-actions
           --metrics=off
           --exclude-rule dockerfile.security.missing-user.missing-user
+          --exclude-rule yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
           --sarif-output=semgrep.sarif
           --error
       - name: Upload SARIF

@@ -42,4 +42,4 @@ The first release. The public API and packaging may still change.
 
 - Add a Docusaurus project website with documentation pages and a GitHub Pages deployment workflow.
 - Add dependency scanning with Trivy (SCA) and static analysis with Semgrep (SAST) to CI. Both report to the Security tab and fail on findings. Findings in the documentation site's dependencies are reported without failing CI.
-- Pin the GitHub Pages actions to commit SHAs.
+- Lock GitHub Actions to commits in `.github/workflows/actions.lock`.
