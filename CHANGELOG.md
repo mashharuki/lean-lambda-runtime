@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Move the handling of one invocation into `stepWith`, written against abstract effects. `Lambda.step` behaves as before.
+- Prove properties of that code: one POST attempt per usable request ID with no retry, no handler call for rejected events, and safe characters in accepted identifiers.
+
 ## 0.1.0
 
 The first release. The public API and packaging may still change.

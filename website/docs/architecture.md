@@ -4,12 +4,14 @@ A Lake library supplies the loop. The hello executable links a single applicatio
 
 | Component | Responsibility |
 | --- | --- |
-| Runtime | Prepare once, poll serially, validate the request ID, update tracing, dispatch and acknowledge |
+| Runtime | Prepare once, poll serially and connect `stepWith` to IO effects |
+| Step | Classify a poll, update tracing, dispatch and send one report, over abstract effects |
 | RuntimeApi | Validate the configured authority, build versioned endpoints, check 200/202 status |
 | Context | Decode fresh metadata and validate the request ID before path construction |
 | Handler | Decode JSON, invoke typed IO, produce a response or a redacted error |
 | Http | Inject a transport function, separate response headers and body, handle curl failures |
 | Verification/Lifecycle | Describe permitted transitions and prove properties of that relation |
+| Verification/Step | Prove properties of `stepWith`, the code the runtime executes |
 
 Lean reserves 1 GiB of stack for each thread it starts on 64-bit systems. The image sets `LEAN_STACK_SIZE_KB=8192`. A handler with deep recursion can raise it through the function environment.
 

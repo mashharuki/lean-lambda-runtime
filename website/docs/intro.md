@@ -70,7 +70,7 @@ flowchart LR
 
 ## Formal verification
 
-The prototype includes two kernel-checked lifecycle properties. They cover request ID preservation into a response and the absence of a direct transition from initialization to event processing. The proofs describe a pure model. They do not prove the network, operating system, compiler, handler, or AWS service correct.
+Kernel-checked theorems cover the code that handles each invocation: a usable request ID gets exactly one POST attempt, a failed POST is not retried, and rejected events never reach the handler. Two further properties describe a pure lifecycle model. The proofs do not prove the network, operating system, compiler, handler, or AWS service correct. See the [specification](specification.md) for the exact statements.
 
 ## Current scope
 

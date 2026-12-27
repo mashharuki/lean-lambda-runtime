@@ -79,4 +79,16 @@ def main : IO Unit := do
     let #[post] := (← posts.get) | throw <| IO.userError s!"{label}: one POST"
     if accepted then check (post.1 == sized.base ++ "invocation/big/response") label
     else check (post == tooLarge) label
+  -- A failed trace update takes precedence over the size limit.
+  let kinds ← IO.mkRef (#[] : Array String)
+  let large : Reply := { status := 200, headers := [("lambda-runtime-aws-request-id", "t"),
+    ("lambda-runtime-deadline-ms", "1"), ("lambda-runtime-invoked-function-arn", "arn:test")], body := "", bodyTooLarge := true }
+  for (traceOk, expected) in [(false, "TraceSetupError"), (true, "EventTooLarge")] do
+    kinds.set #[]
+    stepWith (m := IO)
+      { next := pure large
+        trace := fun _ => pure traceOk
+        invoke := fun _ _ => throw <| IO.userError "handler must not run"
+        post := fun r => kinds.modify (·.push r.body.compress) }
+    check ((← kinds.get) == #[(errorJson expected).compress]) expected
   IO.println "Unit tests passed"

@@ -2,7 +2,7 @@
 
 Version 0.1.0 focuses on installation: a root Lake package, a consumer template and protocol fixes.
 
-1. Verification: separate the invocation loop into a pure state machine and an IO shell, prove at most one terminal report per invocation, and prove properties of the input boundaries.
+1. Verification: one POST attempt per invocation and properties of the input boundaries are proved about `stepWith`. Open: the unbounded `serve` loop and the Runtime API authority parser.
 2. Performance: measure cold starts, memory and curl process cost, then evaluate a Lean HTTP client and ARM64.
 3. Consider response streaming, SnapStart, Managed Instances concurrency, Lambda Extensions, ZIP packaging and event types separately.
 
