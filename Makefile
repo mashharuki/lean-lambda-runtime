@@ -1,34 +1,39 @@
 IMAGE := lean-lambda:local
-LEAN := lean
 INFRA := infra
 CDK_WORKSPACES = $(if $(CDK_PROJECT),--workspace=$(CDK_PROJECT),--workspaces)
 CDK_DEPLOY_WORKSPACE = --workspace=$(or $(CDK_PROJECT),hello-world)
 SITE := website
 
-.PHONY: help build unit proofs integration test image rie run invoke invoke-aws synth check cdk-install cdk-build bootstrap deploy destroy format lint lint-cdk site-install site-dev site-build site-serve
+.PHONY: help consumer-test template-test template-synth build unit proofs integration test image rie run invoke invoke-aws synth check cdk-install cdk-build bootstrap deploy destroy format lint lint-cdk site-install site-dev site-build site-serve
 
 help: ## List commands (run from the repository root).
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 build: ## Compile the library and native sample executables.
-	cd $(LEAN) && lake build
+	lake build --wfail
 
 unit: ## Run the Lean unit tests.
-	cd $(LEAN) && lake exe unit
+	lake build --wfail unit && lake exe unit
 
 proofs: build ## Check the lifecycle theorems and their axiom dependencies.
-	cd $(LEAN) && lake env lean -Dlinter.all=true -Dlinter.missingDocs=false -DwarningAsError=true tests/Proofs.lean
+	lake env lean -Dlinter.all=true -Dlinter.missingDocs=false -DwarningAsError=true tests/Proofs.lean
 
 integration: build ## Exercise the native executable against a local mock Runtime API.
 	python3 tests/integration.py
 
-test: unit proofs integration ## Build and run the Lean, proof and mock HTTP checks.
+consumer-test: ## Build a dependent project that has modules of its own.
+	./scripts/consumer-test.sh
+
+test: unit proofs integration consumer-test ## Build and run the Lean, proof and mock HTTP checks.
 
 image: ## Build the Linux x86_64 Lambda image.
 	docker build --platform linux/amd64 --provenance=false -t $(IMAGE) .
 
 rie: image ## Build the image and check warm reuse and a 6 MiB event under a 256 MiB limit.
 	./scripts/rie-test.sh $(IMAGE)
+
+template-test: ## Build the consumer template against this checkout and invoke it.
+	./scripts/template-test.sh
 
 run: image ## Start the local emulator on port 9000 (Ctrl-C to stop).
 	docker run --rm --platform linux/amd64 -p 127.0.0.1:9000:8080 $(IMAGE)
@@ -73,7 +78,10 @@ site-build: site-install ## Build the static GitHub Pages site.
 site-serve: site-build ## Serve the production site locally.
 	cd $(SITE) && npm run serve
 
-check: test rie lint-cdk synth ## Run all local checks used by CI.
+check: test rie template-test lint-cdk synth template-synth ## Run all local checks used by CI.
+
+template-synth: ## Synthesize the consumer template CDK app.
+	cd templates/hello-world/infra && npm ci && npm run build && npm run synth -- --quiet
 
 bootstrap: cdk-install ## Create CDK resources in AWS (requires CDK_ENV=aws://ACCOUNT_ID/REGION).
 	@test -n "$$CDK_ENV" || { echo "Set CDK_ENV=aws://ACCOUNT_ID/REGION" >&2; exit 1; }

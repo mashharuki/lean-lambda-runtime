@@ -6,9 +6,11 @@
 
 Bringing Formal Verification to Serverless Computing.
 
-**Project status: prototype.** Hello World has been tested locally with the Lambda Runtime Interface Emulator and has run on AWS Lambda (x86_64, 1024 MiB). The handler API may change before the first release. [Changelog](CHANGELOG.md)
+**Project status: early release (0.1.0).** The current code is tested locally with the Lambda Runtime Interface Emulator. An earlier build (Lean 4.31.0) ran on AWS Lambda (x86_64, 1024 MiB); the current build has not been deployed yet. The handler API may change. [Changelog](CHANGELOG.md)
 
-Run a typed Lean 4 handler on AWS Lambda. This library handles the Runtime API protocol, so an application can keep its business logic and proofs in the same Lean project. The MVP targets **Lean 4.31.0**, **Linux x86_64** and the **Amazon Linux 2023 OS-only Lambda image**.
+This is an unofficial community project. It is not affiliated with AWS or the Lean FRO.
+
+Run a typed Lean 4 handler on AWS Lambda. This library handles the Runtime API protocol, so an application can keep its business logic and proofs in the same Lean project. The MVP targets **Lean 4.37.1**, **Linux x86_64** and the **Amazon Linux 2023 OS-only Lambda image**.
 
 ```mermaid
 flowchart LR
@@ -20,6 +22,35 @@ flowchart LR
 
 ## Quick start
 
+Copy [`templates/hello-world/`](templates/hello-world/) into your project and, with Docker running:
+
+```sh
+docker build --platform linux/amd64 --provenance=false -t lean-lambda-hello .
+docker run --rm --platform linux/amd64 -p 127.0.0.1:9000:8080 lean-lambda-hello
+```
+
+Then, from another terminal:
+
+```sh
+curl -fsS -d '{"name":"Lean"}' http://127.0.0.1:9000/2015-03-31/functions/function/invocations
+# {"message":"Hello, Lean!"}
+```
+
+The [template README](templates/hello-world/README.md) covers deployment.
+
+## Add to an existing Lake project
+
+Use Lean 4.37.1 and add to `lakefile.lean`:
+
+```lean
+require «lean-lambda-runtime» from git
+  "https://github.com/mashharuki/lean-lambda-runtime.git" @ "v0.1.0"
+```
+
+Then `import AwsLambda`. The image that runs the executable needs curl 8.4 or newer, and should set `LEAN_STACK_SIZE_KB=8192` (see the template Dockerfile). The setting also bounds the handler's own recursion: deep recursion that fits in Lean's 1 GiB default aborts the process with a stack overflow, which the runtime cannot report as `HandlerError`. Raise the value for such handlers.
+
+## Work on this repository
+
 From the repository root, use GNU Make, elan (Lean toolchain manager), curl 8.4 or newer and Python 3:
 
 ```sh
@@ -28,11 +59,11 @@ make test
 
 This builds Hello World, checks the Lean proofs and runs the executable against a mock Lambda Runtime API. Use `make build` for a build alone or `make help` to list all commands.
 
-The Lake project is in `lean/`, with the runtime in `lean/AwsLambda/`, sample handlers in `lean/examples/`, and Lean tests and proof checks in `lean/tests/`. Run Lake commands from `lean/` and Make commands from the repository root.
+The Lake project is at the repository root, with the runtime in `AwsLambda/`, sample handlers in `examples/`, and tests and proof checks in `tests/`. Run Lake and Make commands from the root.
 
 ## Formatting and linting
 
-With Node.js 24 and npm installed, run `make format` to format CDK TypeScript and JSON. Run `make lint` to check CDK formatting, imports and lint rules, and run Lean's built-in linters. The Lake build treats Lean warnings as errors. Lean editor whitespace settings live in `.editorconfig`.
+With Node.js 24 and npm installed, run `make format` to format CDK TypeScript and JSON. Run `make lint` to check CDK formatting, imports and lint rules, and run Lean's built-in linters. Make and CI build with `--wfail`, which treats Lean warnings as errors. Lean editor whitespace settings live in `.editorconfig`.
 
 ## Hello World
 
@@ -63,7 +94,7 @@ The native executable expects AWS_LAMBDA_RUNTIME_API from Lambda or a mock. For 
 make rie
 ```
 
-With Docker running, this builds the x86_64 image and checks warm requests and a 6 MiB event in one emulator with a 256 MiB memory limit. This is a local check: it does not reproduce the Lambda sandbox, and the same image aborts on Lambda at 512 MiB or less (see [Verification and known limitations](#verification-and-known-limitations)). To try the sample interactively, start it with `make run`, then invoke it from a second terminal:
+With Docker running, this builds the x86_64 image and checks warm requests and a 6 MiB event in one emulator with a 256 MiB memory limit. This is a local check: it does not reproduce the Lambda sandbox, and an earlier build aborted on Lambda at 512 MiB or less (see [Verification and known limitations](#verification-and-known-limitations)). To try the sample interactively, start it with `make run`, then invoke it from a second terminal:
 
 ```sh
 make invoke
@@ -74,7 +105,7 @@ Stop the foreground emulator with Ctrl-C. To run the full local CI suite, includ
 
 ## API Gateway example
 
-The API Gateway sample connects `GET /hello` on an HTTP API to a [Lean handler](lean/examples/apigateway-lambda/ApiGateway.lean) using a payload 2.0 proxy integration. See the [local checks and AWS smoke test](website/docs/cdk-quickstart.md#api-gateway-and-lean-lambda).
+The API Gateway sample connects `GET /hello` on an HTTP API to a [Lean handler](examples/apigateway-lambda/ApiGateway.lean) using a payload 2.0 proxy integration. See the [local checks and AWS smoke test](website/docs/cdk-quickstart.md#api-gateway-and-lean-lambda).
 
 The [DynamoDB sample](website/docs/cdk-quickstart.md#read-and-write-items-in-dynamodb) exposes public `PUT /items/{id}` and `GET /items/{id}` routes. Its Lean handler calls DynamoDB using HTTPS and curl's AWS Signature Version 4 support.
 
@@ -101,13 +132,13 @@ make deploy
 
 After deployment, run `make invoke-aws` to call the function with the sample event and print the response.
 
-The stack outputs the function and log group names. It provisions a 1024 MiB function (the Lean runtime aborts with `failed to create thread` on Lambda at 512 MiB or less) with a 15-second timeout and one week of log retention. The bootstrap environment holds the Docker image asset. CI builds and synthesizes locally.
+The stack outputs the function and log group names. It provisions a 1024 MiB function (an earlier build aborted with `failed to create thread` on Lambda at 512 MiB or less) with a 15-second timeout and one week of log retention. The bootstrap environment holds the Docker image asset. CI builds and synthesizes locally.
 
 ## Verification and known limitations
 
 Two kernel-checked theorems establish request-ID preservation when the pure model starts responding, and exclude a direct transition from initialization to processing. Both proofs have empty axiom dependencies. The IO implementation, C binding, compiler, curl, network and AWS environment are outside those proofs. [Specification](website/docs/specification.md)
 
-The MVP processes one complete UTF-8 JSON event at a time. The curl transport stages each body in a temporary file and enforces a 6 MiB download limit. A larger event with a valid request ID receives an EventTooLarge error. Accepted events are decoded in memory. JSON structure and handler allocations also affect peak memory. Fatal process errors and Lambda timeouts can interrupt a handler. A lost POST acknowledgement ends the worker. Delivery and application side effects require application-level idempotency. The MVP supports a host:port Runtime API authority and a single compiled handler per image. The Hello World image ran successfully on Lambda at 768 MiB and above and aborted with `failed to create thread` at 512 MiB and below. The lower bound lies between 512 and 768 MiB, and the cause inside the Lean runtime is not identified. `make rie` runs under a 256 MiB container limit and passes, so it cannot detect this. ARM64, streaming and production performance remain unverified.
+The MVP processes one complete UTF-8 JSON event at a time. The curl transport stages each body in a temporary file and enforces a 6 MiB download limit. A larger event with a valid request ID receives an EventTooLarge error. A response over 6 MiB is reported as ResponseTooLarge. Accepted events are decoded in memory. JSON structure and handler allocations also affect peak memory. Fatal process errors and Lambda timeouts can interrupt a handler. A lost POST acknowledgement ends the worker. Delivery and application side effects require application-level idempotency. The MVP supports a host:port Runtime API authority and a single compiled handler per image. The Hello World image ran successfully on Lambda at 768 MiB and above and aborted with `failed to create thread` at 512 MiB and below. The likely cause is the 1 GiB stack that Lean reserves per thread. The image now sets `LEAN_STACK_SIZE_KB=8192`; this has not yet been verified on AWS. `make rie` runs under a 256 MiB container limit, which does not reproduce the abort, but it checks that the large stacks are gone. ARM64, streaming and production performance remain unverified.
 
 ## Project guide
 

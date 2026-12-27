@@ -2,10 +2,15 @@
 
 ## Unreleased
 
-This is the initial prototype. The public API and packaging may change before the first release.
+## 0.1.0
+
+The first release. The public API and packaging may still change.
 
 ### Added
 
+- Add a consumer template in `templates/hello-world/` with `make template-test` as its acceptance check.
+- Report a response over 6 MiB as `ResponseTooLarge` and keep the worker running.
+- Read `Lambda-Runtime-Invocation-Id`, expose it as `Context.invocationId` and return it with the result. `Transport` now takes request headers.
 - Typed Lean handlers with JSON decoding and encoding, per-invocation metadata, and one-time initialization.
 - A sequential Runtime API loop with separate initialization and invocation error reporting. A failed terminal POST ends the worker.
 - Two kernel-checked properties of the lifecycle model covering request ID preservation and the initial state transition.
@@ -19,14 +24,17 @@ This is the initial prototype. The public API and packaging may change before th
 
 ### Changed
 
-- Move the Lake project, Lean samples, and Lean tests under `lean/`. Make targets still run from the repository root.
+- Place the Lake project at the repository root so other projects can add the library with `require`.
 - Split the CDK stacks into three projects under `infra/`. Select a project with `CDK_PROJECT` or run `make synth` to synthesize all three.
 
 - Limit buffered invocation events to 6 MiB and report EventTooLarge for oversized events. The curl transport requires curl 8.4 or newer for unknown-length transfers.
 - Confirm that the Hello World sample runs on AWS Lambda, and add the deploy and invoke results to the CDK quickstart.
+- Set `LEAN_STACK_SIZE_KB=8192` in the image, replacing Lean's 1 GiB thread stacks. This is expected to fix the low-memory abort and is not yet verified on AWS.
 - Raise the sample function to 1024 MiB. At 512 MiB or less the Lean runtime aborts on Lambda with `failed to create thread`, which the 256 MiB local emulator check does not reproduce.
+- Update Lean from 4.31.0 to 4.37.1.
 - Update the CDK library to 2.278.0 and the CLI to 2.1149.0.
 
+- Treat warnings as errors in Make and CI (`--wfail`) instead of the package options, so dependents are not affected.
 - Enable Lean lint checks during builds and add Biome formatting and lint checks for CDK.
 
 - Add a Docusaurus project website with documentation pages and a GitHub Pages deployment workflow.

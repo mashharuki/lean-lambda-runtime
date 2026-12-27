@@ -11,12 +11,12 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-BIN_DIR = REPO / "lean/.lake/build/bin"
+BIN_DIR = REPO / ".lake/build/bin"
 ROOT = "/2018-06-01/runtime/invocation/"
 
 
 def run(events, *, executable="hello", post_status=202, disconnect=False, content_length=False,
-        ack_body=b"", extra_env=None):
+        ack_body=b"", extra_env=None, invocation_ids=(), post_headers=None):
     calls = []
     events = iter(events)
 
@@ -36,6 +36,8 @@ def run(events, *, executable="hello", post_status=202, disconnect=False, conten
                 self.send_header("Lambda-Runtime-Aws-Request-Id", request_id)
             self.send_header("Lambda-Runtime-Deadline-Ms", "800")
             self.send_header("Lambda-Runtime-Invoked-Function-Arn", "arn:test")
+            for value in invocation_ids:
+                self.send_header("Lambda-Runtime-Invocation-Id", value)
             if content_length:
                 self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
@@ -47,6 +49,8 @@ def run(events, *, executable="hello", post_status=202, disconnect=False, conten
         def do_POST(self):
             body = self.rfile.read(int(self.headers["Content-Length"]))
             calls.append(("POST", self.path, json.loads(body)))
+            if post_headers is not None:
+                post_headers.append(self.headers.get("Lambda-Runtime-Invocation-Id"))
             if disconnect:
                 self.connection.close()
                 return
@@ -169,6 +173,19 @@ class RuntimeTests(unittest.TestCase):
             poll, ("POST", ROOT + "first/response", {"message": "Hello, Lean!"}),
             poll, ("POST", ROOT + "bad/error", {"errorType": "InvalidEvent", "errorMessage": "InvalidEvent"}),
             poll, ("POST", ROOT + "last/response", {"message": "Hello, again!"}), poll])
+
+    def test_invocation_id_echo(self):
+        seen = []
+        run([("ok", b'{"name":"Lean"}'), ("bad", b"{")],
+            invocation_ids=["inv-1"], post_headers=seen)
+        self.assertEqual(seen, ["inv-1", "inv-1"])
+
+    def test_invocation_id_not_echoed(self):
+        for ids in ([], ["a b"], ["one", "two"]):  # absent, invalid, duplicated
+            with self.subTest(ids=ids):
+                seen = []
+                run([("ok", b'{"name":"Lean"}')], invocation_ids=ids, post_headers=seen)
+                self.assertEqual(seen, [None])
 
     def test_event_byte_limit(self):
         exact = b'{"name":"Lean"}'.ljust(6 * 1024 * 1024)

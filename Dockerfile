@@ -1,14 +1,14 @@
 FROM public.ecr.aws/lambda/provided:al2023@sha256:07c2fb90a115c4abd85c1b3981fa1e3a7178ae39f6a58b3c3e9142eb06d251aa AS base
 FROM base AS build
 RUN dnf install -y tar-1.34-1.amzn2023.0.4 zstd-1.5.5-1.amzn2023.0.1 gzip-1.12-1.amzn2023.0.1 && dnf clean all
-WORKDIR /src/lean
-COPY lean/lean-toolchain .
+WORKDIR /src
+COPY lean-toolchain .
 RUN version=$(sed 's@leanprover/lean4:v@@' lean-toolchain) && \
     curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v${version}/lean-${version}-linux.tar.zst" -o /tmp/lean.tar.zst && \
-    echo '07a633cc8d9151cbc08825ea4cdda50d4b02a2c9cb852c0131b13046f49cad7f  /tmp/lean.tar.zst' | sha256sum -c - && \
+    echo 'dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  /tmp/lean.tar.zst' | sha256sum -c - && \
     mkdir /opt/lean && tar --zstd -xf /tmp/lean.tar.zst -C /opt/lean --strip-components=1 && rm /tmp/lean.tar.zst
 ENV PATH="/opt/lean/bin:${PATH}"
-COPY lean/ .
+COPY . .
 ARG LEAN_EXECUTABLE=hello
 RUN lake build "${LEAN_EXECUTABLE}" && install -m 755 ".lake/build/bin/${LEAN_EXECUTABLE}" /src/bootstrap
 
@@ -20,4 +20,7 @@ COPY --from=build /src/bootstrap /var/runtime/bootstrap
 RUN test -x /var/runtime/bootstrap && curl --version && \
     ldd /var/runtime/bootstrap > /tmp/dependencies && cat /tmp/dependencies && \
     ! grep -q 'not found' /tmp/dependencies
+# Lean reserves 1 GiB of stack per thread by default. This is the likely reason earlier builds
+# aborted on Lambda at 512 MiB and below (unverified on AWS). See website/docs/architecture.md.
+ENV LEAN_STACK_SIZE_KB=8192
 CMD ["hello"]

@@ -19,9 +19,15 @@ def step [FromJson α] [ToJson β] (api : RuntimeApi) (handler : Context → α 
     else pure (.error "TraceSetupError")
   -- A failed POST may already have reached Lambda. Let the failure end the loop.
   let path := "invocation/" ++ id ++ "/"
+  -- Derived from the reply so that reports for invalid metadata carry it too.
+  let headers := (invocationId? reply).toList.map (("Lambda-Runtime-Invocation-Id", ·))
   match outcome with
-  | .response json => api.post (path ++ "response") json
-  | .error kind => api.post (path ++ "error") (errorJson kind)
+  | .response json =>
+    -- Lambda would reject the POST and the worker would exit, so report it as a failed invocation.
+    if json.compress.utf8ByteSize > maxResponseBytes then
+      api.post (path ++ "error") (errorJson "ResponseTooLarge") headers
+    else api.post (path ++ "response") json headers
+  | .error kind => api.post (path ++ "error") (errorJson kind) headers
 
 /-- Prepare the handler once per worker and reuse it across sequential invocations. -/
 def serve [FromJson α] [ToJson β] (api : RuntimeApi)

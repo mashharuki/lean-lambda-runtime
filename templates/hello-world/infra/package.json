@@ -1,0 +1,19 @@
+{
+  "name": "lean-lambda-hello-infra",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy",
+    "destroy": "cdk destroy"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.278.0",
+    "constructs": "10.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "aws-cdk": "2.1149.0",
+    "typescript": "5.9.3"
+  }
+}

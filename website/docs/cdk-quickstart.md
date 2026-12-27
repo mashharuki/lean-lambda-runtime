@@ -7,7 +7,7 @@ description: Deploy, invoke, and remove the Lean Lambda Runtime Hello World samp
 Deploy the repository's Hello World handler as an x86_64 Lambda container image. The `LeanLambda` CDK stack creates the function, its execution role, and a CloudWatch log group with one week of log retention.
 
 :::info Prototype
-The sample has been tested with the local Lambda Runtime Interface Emulator and deployed to AWS Lambda (x86_64, 1024 MiB, ap-northeast-1), where the invocation below returned the expected response. The function needs more than 512 MiB: the sample aborts with `failed to create thread` at 512 MiB or less, which the emulator does not reproduce.
+The sample has been tested with the local Lambda Runtime Interface Emulator and an earlier build was deployed to AWS Lambda (x86_64, 1024 MiB, ap-northeast-1), where the invocation below returned the expected response. That build aborted with `failed to create thread` at 512 MiB or less, which the emulator does not reproduce. The current build uses smaller thread stacks and has not been tested on AWS.
 :::
 
 ## Before you begin
@@ -98,7 +98,7 @@ Confirm deletion of the sample stack when CDK prompts. CloudFormation removes th
 
 ## API Gateway and Lean Lambda
 
-The `LeanApiGateway` stack exposes `GET /hello` through an HTTP API. API Gateway sends the request to the [Lean handler](../../lean/examples/apigateway-lambda/ApiGateway.lean) using a Lambda proxy integration with payload format 2.0. The handler uses `Lean` when the `name` query parameter is omitted and returns HTTP 400 when the name is blank. [AWS payload format documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html)
+The `LeanApiGateway` stack exposes `GET /hello` through an HTTP API. API Gateway sends the request to the [Lean handler](../../examples/apigateway-lambda/ApiGateway.lean) using a Lambda proxy integration with payload format 2.0. The handler uses `Lean` when the `name` query parameter is omitted and returns HTTP 400 when the name is blank. [AWS payload format documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html)
 
 ### Local verification
 
@@ -151,7 +151,7 @@ Remove the stack when finished. The stack retains the CloudWatch log group liste
 
 ## Read and write items in DynamoDB
 
-The `LeanApiGatewayDynamoDb` stack connects two public HTTP API routes to the [Lean item handler](../../lean/examples/apigateway-lambda-dynamodb/ItemApi.lean). Anyone with the endpoint URL can read or overwrite demo items.
+The `LeanApiGatewayDynamoDb` stack connects two public HTTP API routes to the [Lean item handler](../../examples/apigateway-lambda-dynamodb/ItemApi.lean). Anyone with the endpoint URL can read or overwrite demo items.
 
 | Route | Result |
 | --- | --- |

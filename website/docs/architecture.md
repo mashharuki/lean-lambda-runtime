@@ -11,8 +11,10 @@ A Lake library supplies the loop. The hello executable links a single applicatio
 | Http | Inject a transport function, separate response headers and body, handle curl failures |
 | Verification/Lifecycle | Describe permitted transitions and prove properties of that relation |
 
+Lean reserves 1 GiB of stack for each thread it starts on 64-bit systems. The image sets `LEAN_STACK_SIZE_KB=8192`. A handler with deep recursion can raise it through the function environment.
+
 The process may be reused between calls. A user handler can capture resources in the preparation closure. The POSIX trace binding changes process-wide state, so background work that outlives a handler may observe a later trace. Deadline metadata is available to the handler. Lambda enforces the execution timeout.
 
 The error envelope contains a static error type and message. The terminal POST occurs outside the handler exception boundary. A lost acknowledgement cannot trigger a second POST from this worker. The service may redeliver an event under its own retry policy.
 
-The build uses `lean/lakefile.lean` to compile and link the POSIX binding as a library dependency. The public entry point matches the proposed API. The production image uses a pinned AWS base digest and SHA-256-checked Lean distribution. Its final stage contains the native bootstrap and the base image's curl and RIE. The Linux build checks execute permission and dynamic library resolution.
+The build uses `lakefile.lean` to compile and link the POSIX binding as a library dependency. The public entry point matches the proposed API. The production image uses a pinned AWS base digest and SHA-256-checked Lean distribution. Its final stage contains the native bootstrap and the base image's curl and RIE. The Linux build checks execute permission and dynamic library resolution.

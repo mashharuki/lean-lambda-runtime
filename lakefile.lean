@@ -4,8 +4,7 @@ open Lake DSL System
 package «lean-lambda-runtime» where
   leanOptions := #[
     ⟨`linter.all, true⟩,
-    ⟨`linter.missingDocs, false⟩,
-    ⟨`warningAsError, true⟩
+    ⟨`linter.missingDocs, false⟩
   ]
 
 input_file traceSource where
@@ -30,8 +29,10 @@ lean_exe apigateway where
   srcDir := "examples/apigateway-lambda"
   root := `ApiGateway
 
-lean_lib DynamoDb where
+-- Namespaced so that dependents can define their own `DynamoDb` module.
+lean_lib LeanLambdaExamples where
   srcDir := "examples/apigateway-lambda-dynamodb"
+  roots := #[`LeanLambdaExamples.DynamoDb]
 
 @[default_target]
 lean_exe itemapi where

@@ -16,13 +16,14 @@ def RuntimeApi.ofAuthority (authority : String) (send : Transport) : Option Runt
   return ⟨"http://" ++ authority ++ "/2018-06-01/runtime/", send⟩
 
 def RuntimeApi.next (api : RuntimeApi) : IO Reply := do
-  let reply ← api.send (api.base ++ "invocation/next") none
+  let reply ← api.send (api.base ++ "invocation/next") none []
   unless reply.status == 200 do throw <| IO.userError "Invocation poll failed"
   return reply
 
 /-- Lambda acknowledges both response and error reports with HTTP 202. -/
-def RuntimeApi.post (api : RuntimeApi) (path : String) (json : Json) : IO Unit := do
-  let reply ← api.send (api.base ++ path) (some json.compress)
+def RuntimeApi.post (api : RuntimeApi) (path : String) (json : Json)
+    (headers : List (String × String) := []) : IO Unit := do
+  let reply ← api.send (api.base ++ path) (some json.compress) headers
   unless reply.status == 202 do throw <| IO.userError "Runtime API did not acknowledge POST"
 
 def errorJson (kind : String) : Json :=

@@ -1,5 +1,5 @@
 import AwsLambda
-import DynamoDb
+import LeanLambdaExamples.DynamoDb
 
 open Lean AwsLambda
 

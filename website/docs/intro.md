@@ -11,7 +11,7 @@ import Link from '@docusaurus/Link';
 Run typed Lean 4 applications on AWS Lambda with a small custom runtime. Keep application logic, JSON types, and formal proofs in one Lean project.
 
 :::info Prototype
-The runtime has been tested locally with the AWS Lambda Runtime Interface Emulator, and the Hello World sample has run on AWS Lambda (x86_64, 1024 MiB). The API may change.
+The runtime has been tested locally with the AWS Lambda Runtime Interface Emulator, and an earlier build of the Hello World sample has run on AWS Lambda (x86_64, 1024 MiB). The API may change.
 :::
 
 <div className="hero-actions">
@@ -43,7 +43,7 @@ def main : IO Unit := Lambda.run handler
 
 ## Quick start
 
-Install Lean 4.31.0 with elan, Docker, curl 8.4 or newer, Python 3, and GNU Make. From the repository root:
+Install Lean 4.37.1 with elan, Docker, curl 8.4 or newer, Python 3, and GNU Make. From the repository root:
 
 ```sh
 make test
@@ -74,7 +74,7 @@ The prototype includes two kernel-checked lifecycle properties. They cover reque
 
 ## Current scope
 
-- Lean 4.31.0
+- Lean 4.37.1
 - Linux x86_64
 - Amazon Linux 2023 Lambda container image
 - One JSON event and response per invocation

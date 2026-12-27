@@ -21,3 +21,7 @@ A web search for “Lean4 AWS Lambda custom runtime” did not identify a genera
 ## Dependency and license review
 
 Lean and Lake use Apache-2.0 and distribute notices for bundled components. curl uses the curl license. The AWS base supplies its own OS packages and RIE (Apache-2.0). The CDK lockfile records Apache-2.0 for CDK, constructs and TypeScript and MIT for the Node type packages. Bundled libraries carry additional notices in their distributions. Check those notices again when preparing redistribution. [Lean licenses](https://github.com/leanprover/lean4/blob/v4.31.0/LICENSES) · [curl license](https://curl.se/docs/copyright.html) · [AWS CDK license](https://github.com/aws/aws-cdk/blob/main/LICENSE)
+
+## Related project (note added 2026-12-26)
+
+[paulbutcher/lean-aws-lambda](https://github.com/paulbutcher/lean-aws-lambda) is a Lean runtime for Lambda. Its README describes two packages: a JSON runtime for any trigger, and an adapter from API Gateway payload format 2.0 to `Std.Http`, with a 6 MB response limit and no response streaming. Only its README was read; its code was not evaluated. It supersedes the earlier statement that the search found no general-purpose Lean runtime.
