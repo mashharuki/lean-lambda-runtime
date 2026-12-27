@@ -43,7 +43,7 @@ def main : IO Unit := Lambda.run handler
 
 ## Quick start
 
-Install Lean 4.37.1 with elan, Docker, curl 8.4 or newer, Python 3, and GNU Make. From the repository root:
+Install Lean 4.37.1 with elan, Docker, curl, Python 3, and GNU Make. From the repository root:
 
 ```sh
 make test
@@ -62,8 +62,8 @@ make invoke
 
 ```mermaid
 flowchart LR
-  API[AWS Lambda Runtime API] <-->|HTTP| Curl[curl transport]
-  Curl <--> Loop[Lean invocation loop]
+  API[AWS Lambda Runtime API] <-->|HTTP| Http[Lean HTTP client]
+  Http <--> Loop[Lean invocation loop]
   Loop -->|typed event and context| Handler[Lean handler]
   Handler -->|JSON response or error| Loop
 ```

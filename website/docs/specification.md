@@ -6,7 +6,7 @@ When a poll carries `Lambda-Runtime-Invocation-Id`, the terminal POST returns it
 
 The pure transition relation in `lean/AwsLambda/Verification` describes initialization, polling, processing, responding (success or error), acknowledgement, failure and termination. Its ID preservation theorem concerns a transition from processing to responding. An assumption is that the processing state carries the ID supplied by the poll. The relation models one sequential worker. The kernel checks the theorem independently of tests. The IO loop follows the same sequencing by construction and tests exercise its traces. A refinement proof linking the IO program to this transition model remains open. The properties in the next section are stated about the running code instead.
 
-Liveness, network delivery, distributed exactly-once processing and correctness of user handlers are outside the theorem. Trust boundaries include Lean's kernel and compiler, generated C, POSIX environment operations, curl, the OS, the configured AWS endpoint, and AWS orchestration.
+Liveness, network delivery, distributed exactly-once processing and correctness of user handlers are outside the theorem. Trust boundaries include Lean's kernel and compiler, generated C, POSIX environment operations, libuv, the OS, the configured AWS endpoint, and AWS orchestration.
 
 The second checked theorem rules out a direct initializing-to-processing transition. Both proofs use constructor elimination. For the transition model, history-level uniqueness, exclusive success/error outcomes, acquisition before actual handler execution, IO refinement and eventual recovery are future proof obligations. Acknowledgement leads back to waiting in the model. The integration test demonstrates recovery on the sequence valid, invalid, valid.
 
@@ -23,7 +23,7 @@ The second checked theorem rules out a direct initializing-to-processing transit
 | `safeIdCharacters`, `echoableIdCharacters` | Accepted request IDs contain no `/ . ? #`, CR or LF. Echoed invocation IDs contain no CR or LF. |
 | `onePostPerPoll` | Over any finite run of usable polls, the POSTs are one report per poll, in order. |
 
-The handler and the trace update are modeled as functions that return. The handler decodes and runs inside `dispatch`, which turns catchable failures into an error outcome; `dispatch` itself is covered by tests. The theorems cover attempts made by this code, not delivery over the network. The unbounded `repeat` in `serve`, `curlTransport`, `RuntimeApi.ofAuthority` and JSON parsing are outside these statements. The proofs depend on Lean's standard axioms `propext`, `Classical.choice` and `Quot.sound`, and on no others.
+The handler and the trace update are modeled as functions that return. The handler decodes and runs inside `dispatch`, which turns catchable failures into an error outcome; `dispatch` itself is covered by tests. The theorems cover attempts made by this code, not delivery over the network. The unbounded `repeat` in `serve`, `socketTransport`, `Wire.readResponse`, `RuntimeApi.ofAuthority` and JSON parsing are outside these statements. The proofs depend on Lean's standard axioms `propext`, `Classical.choice` and `Quot.sound`, and on no others.
 
 ## Limits
 
