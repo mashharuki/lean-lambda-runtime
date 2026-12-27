@@ -4,7 +4,7 @@ CDK_WORKSPACES = $(if $(CDK_PROJECT),--workspace=$(CDK_PROJECT),--workspaces)
 CDK_DEPLOY_WORKSPACE = --workspace=$(or $(CDK_PROJECT),hello-world)
 SITE := website
 
-.PHONY: help consumer-test template-test template-synth build unit proofs integration test image rie run invoke invoke-aws synth check cdk-install cdk-build bootstrap deploy destroy format lint lint-cdk site-install site-dev site-build site-serve
+.PHONY: help consumer-test bench-test template-test template-synth build unit proofs integration test image rie run invoke invoke-aws synth check cdk-install cdk-build bootstrap deploy destroy format lint lint-cdk site-install site-dev site-build site-serve
 
 help: ## List commands (run from the repository root).
 	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -24,7 +24,10 @@ integration: build ## Exercise the native executable against a local mock Runtim
 consumer-test: ## Build a dependent project that has modules of its own.
 	./scripts/consumer-test.sh
 
-test: unit proofs integration consumer-test ## Build and run the Lean, proof and mock HTTP checks.
+bench-test: ## Check the AWS measurement script against a fake CLI (no AWS access).
+	python3 tests/bench.py
+
+test: unit proofs integration consumer-test bench-test ## Build and run the Lean, proof and mock HTTP checks.
 
 image: ## Build the Linux x86_64 Lambda image.
 	docker build --platform linux/amd64 --provenance=false -f docker/Dockerfile -t $(IMAGE) .

@@ -1,0 +1,2799 @@
+{
+ "started": "2026-12-27T13:34:19+00:00",
+ "region": "ap-northeast-1",
+ "results": [
+  {
+   "name": "lean-8192",
+   "memory": 128,
+   "cold": [
+    {
+     "duration_ms": 168.13,
+     "max_memory_mb": 95.0,
+     "init_ms": 269.64
+    },
+    {
+     "duration_ms": 162.94,
+     "max_memory_mb": 95.0,
+     "init_ms": 281.82
+    },
+    {
+     "duration_ms": 185.32,
+     "max_memory_mb": 96.0,
+     "init_ms": 306.5
+    },
+    {
+     "duration_ms": 188.02,
+     "max_memory_mb": 96.0,
+     "init_ms": 327.95
+    },
+    {
+     "duration_ms": 193.8,
+     "max_memory_mb": 96.0,
+     "init_ms": 792.17
+    },
+    {
+     "duration_ms": 190.02,
+     "max_memory_mb": 96.0,
+     "init_ms": 274.25
+    },
+    {
+     "duration_ms": 196.03,
+     "max_memory_mb": 96.0,
+     "init_ms": 295.42
+    },
+    {
+     "duration_ms": 199.33,
+     "max_memory_mb": 96.0,
+     "init_ms": 294.95
+    },
+    {
+     "duration_ms": 158.6,
+     "max_memory_mb": 96.0,
+     "init_ms": 281.85
+    },
+    {
+     "duration_ms": 186.94,
+     "max_memory_mb": 95.0,
+     "init_ms": 309.97
+    },
+    {
+     "duration_ms": 156.69,
+     "max_memory_mb": 96.0,
+     "init_ms": 303.67
+    },
+    {
+     "duration_ms": 189.78,
+     "max_memory_mb": 96.0,
+     "init_ms": 344.9
+    },
+    {
+     "duration_ms": 172.17,
+     "max_memory_mb": 96.0,
+     "init_ms": 293.51
+    },
+    {
+     "duration_ms": 168.17,
+     "max_memory_mb": 96.0,
+     "init_ms": 298.03
+    },
+    {
+     "duration_ms": 174.16,
+     "max_memory_mb": 96.0,
+     "init_ms": 309.67
+    },
+    {
+     "duration_ms": 153.19,
+     "max_memory_mb": 95.0,
+     "init_ms": 302.49
+    },
+    {
+     "duration_ms": 165.16,
+     "max_memory_mb": 95.0,
+     "init_ms": 287.31
+    },
+    {
+     "duration_ms": 196.89,
+     "max_memory_mb": 96.0,
+     "init_ms": 297.16
+    },
+    {
+     "duration_ms": 200.21,
+     "max_memory_mb": 95.0,
+     "init_ms": 395.58
+    },
+    {
+     "duration_ms": 196.85,
+     "max_memory_mb": 95.0,
+     "init_ms": 292.49
+    }
+   ],
+   "warm": [
+    {
+     "duration_ms": 180.72,
+     "max_memory_mb": 95.0
+    },
+    {
+     "duration_ms": 167.83,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 176.14,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 173.31,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 114.04,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 175.25,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 153.75,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 136.03,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 142.22,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 169.04,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 107.72,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 124.77,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 159.91,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 164.11,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 117.66,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 148.27,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 119.59,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 145.6,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 144.86,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 155.75,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 142.85,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 170.37,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 164.15,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 151.38,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 173.43,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 181.06,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 164.25,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 121.36,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 143.06,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 145.25,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 118.73,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 155.54,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 180.87,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 145.53,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 145.51,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 142.99,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 179.38,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 149.45,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 147.19,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 145.04,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 179.94,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 142.12,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 166.27,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 142.06,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 145.76,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 171.62,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 174.11,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 126.65,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 147.1,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 159.47,
+     "max_memory_mb": 96.0
+    }
+   ]
+  },
+  {
+   "name": "lean-1048576",
+   "memory": 128,
+   "cold": [],
+   "warm": [],
+   "error": "Runtime.ExitError"
+  },
+  {
+   "name": "lean-8192",
+   "memory": 256,
+   "cold": [
+    {
+     "duration_ms": 78.67,
+     "max_memory_mb": 95.0,
+     "init_ms": 308.15
+    },
+    {
+     "duration_ms": 75.21,
+     "max_memory_mb": 96.0,
+     "init_ms": 307.47
+    },
+    {
+     "duration_ms": 72.75,
+     "max_memory_mb": 96.0,
+     "init_ms": 291.07
+    },
+    {
+     "duration_ms": 66.1,
+     "max_memory_mb": 96.0,
+     "init_ms": 288.51
+    },
+    {
+     "duration_ms": 79.8,
+     "max_memory_mb": 96.0,
+     "init_ms": 285.27
+    },
+    {
+     "duration_ms": 79.14,
+     "max_memory_mb": 96.0,
+     "init_ms": 293.01
+    },
+    {
+     "duration_ms": 80.08,
+     "max_memory_mb": 96.0,
+     "init_ms": 291.49
+    },
+    {
+     "duration_ms": 73.4,
+     "max_memory_mb": 96.0,
+     "init_ms": 274.15
+    },
+    {
+     "duration_ms": 79.1,
+     "max_memory_mb": 96.0,
+     "init_ms": 298.01
+    },
+    {
+     "duration_ms": 71.96,
+     "max_memory_mb": 96.0,
+     "init_ms": 274.6
+    },
+    {
+     "duration_ms": 76.34,
+     "max_memory_mb": 96.0,
+     "init_ms": 300.12
+    },
+    {
+     "duration_ms": 74.94,
+     "max_memory_mb": 96.0,
+     "init_ms": 294.21
+    },
+    {
+     "duration_ms": 76.36,
+     "max_memory_mb": 96.0,
+     "init_ms": 292.19
+    },
+    {
+     "duration_ms": 68.91,
+     "max_memory_mb": 96.0,
+     "init_ms": 292.14
+    },
+    {
+     "duration_ms": 65.59,
+     "max_memory_mb": 96.0,
+     "init_ms": 293.31
+    },
+    {
+     "duration_ms": 76.16,
+     "max_memory_mb": 96.0,
+     "init_ms": 374.39
+    },
+    {
+     "duration_ms": 66.5,
+     "max_memory_mb": 96.0,
+     "init_ms": 275.82
+    },
+    {
+     "duration_ms": 79.02,
+     "max_memory_mb": 96.0,
+     "init_ms": 257.34
+    },
+    {
+     "duration_ms": 65.56,
+     "max_memory_mb": 96.0,
+     "init_ms": 322.67
+    },
+    {
+     "duration_ms": 67.34,
+     "max_memory_mb": 96.0,
+     "init_ms": 337.15
+    }
+   ],
+   "warm": [
+    {
+     "duration_ms": 54.52,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 81.76,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 54.89,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 61.41,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 57.29,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 63.05,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 57.51,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 59.44,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 47.49,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 61.67,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 52.72,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 45.67,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 62.63,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 47.16,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 58.73,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 58.37,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 57.12,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 54.76,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 77.01,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 45.46,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 57.69,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 63.27,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 49.31,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 60.83,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 53.49,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 63.01,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 54.64,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 55.83,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 57.51,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 54.34,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 46.62,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 46.35,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 61.7,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 57.54,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 77.45,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 63.39,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 49.83,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 74.45,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 51.98,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 59.62,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 59.75,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 57.53,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 45.43,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 49.8,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 66.61,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 58.17,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 53.93,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 57.55,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 80.17,
+     "max_memory_mb": 96.0
+    },
+    {
+     "duration_ms": 50.38,
+     "max_memory_mb": 96.0
+    }
+   ]
+  },
+  {
+   "name": "lean-1048576",
+   "memory": 256,
+   "cold": [],
+   "warm": [],
+   "error": "Runtime.ExitError"
+  },
+  {
+   "name": "lean-8192",
+   "memory": 512,
+   "cold": [
+    {
+     "duration_ms": 30.44,
+     "max_memory_mb": 101.0,
+     "init_ms": 310.91
+    },
+    {
+     "duration_ms": 39.71,
+     "max_memory_mb": 102.0,
+     "init_ms": 236.87
+    },
+    {
+     "duration_ms": 24.77,
+     "max_memory_mb": 102.0,
+     "init_ms": 359.02
+    },
+    {
+     "duration_ms": 30.98,
+     "max_memory_mb": 102.0,
+     "init_ms": 296.94
+    },
+    {
+     "duration_ms": 35.55,
+     "max_memory_mb": 102.0,
+     "init_ms": 324.46
+    },
+    {
+     "duration_ms": 27.3,
+     "max_memory_mb": 101.0,
+     "init_ms": 260.54
+    },
+    {
+     "duration_ms": 26.91,
+     "max_memory_mb": 102.0,
+     "init_ms": 325.73
+    },
+    {
+     "duration_ms": 32.47,
+     "max_memory_mb": 102.0,
+     "init_ms": 304.58
+    },
+    {
+     "duration_ms": 41.55,
+     "max_memory_mb": 102.0,
+     "init_ms": 236.67
+    },
+    {
+     "duration_ms": 31.17,
+     "max_memory_mb": 102.0,
+     "init_ms": 301.11
+    },
+    {
+     "duration_ms": 37.91,
+     "max_memory_mb": 101.0,
+     "init_ms": 254.01
+    },
+    {
+     "duration_ms": 16.98,
+     "max_memory_mb": 102.0,
+     "init_ms": 317.82
+    },
+    {
+     "duration_ms": 31.05,
+     "max_memory_mb": 101.0,
+     "init_ms": 294.07
+    },
+    {
+     "duration_ms": 15.92,
+     "max_memory_mb": 102.0,
+     "init_ms": 411.76
+    },
+    {
+     "duration_ms": 36.3,
+     "max_memory_mb": 101.0,
+     "init_ms": 337.79
+    },
+    {
+     "duration_ms": 34.45,
+     "max_memory_mb": 102.0,
+     "init_ms": 315.07
+    },
+    {
+     "duration_ms": 36.55,
+     "max_memory_mb": 101.0,
+     "init_ms": 342.57
+    },
+    {
+     "duration_ms": 42.12,
+     "max_memory_mb": 102.0,
+     "init_ms": 363.2
+    },
+    {
+     "duration_ms": 28.35,
+     "max_memory_mb": 102.0,
+     "init_ms": 251.23
+    },
+    {
+     "duration_ms": 26.53,
+     "max_memory_mb": 102.0,
+     "init_ms": 313.49
+    }
+   ],
+   "warm": [
+    {
+     "duration_ms": 26.16,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 15.14,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 29.09,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 22.93,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 25.38,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 18.32,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 28.01,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 16.53,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 26.89,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 22.4,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.43,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 30.47,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 24.97,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 27.49,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 22.08,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 18.32,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 25.5,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 24.28,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 22.53,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 27.32,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 21.06,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 21.65,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 27.22,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 30.71,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 21.73,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 29.52,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 25.38,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 19.67,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 27.5,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 23.35,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.8,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 26.4,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 27.39,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 25.68,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 27.1,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.11,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.25,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 30.53,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 21.47,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 29.06,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.44,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 22.96,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 14.36,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 25.24,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 24.75,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 30.26,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 38.41,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 25.72,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 25.72,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 33.83,
+     "max_memory_mb": 102.0
+    }
+   ]
+  },
+  {
+   "name": "lean-1048576",
+   "memory": 512,
+   "cold": [],
+   "warm": [],
+   "error": "Runtime.ExitError"
+  },
+  {
+   "name": "lean-8192",
+   "memory": 1024,
+   "cold": [
+    {
+     "duration_ms": 25.27,
+     "max_memory_mb": 102.0,
+     "init_ms": 305.12
+    },
+    {
+     "duration_ms": 20.72,
+     "max_memory_mb": 102.0,
+     "init_ms": 292.48
+    },
+    {
+     "duration_ms": 20.88,
+     "max_memory_mb": 102.0,
+     "init_ms": 298.77
+    },
+    {
+     "duration_ms": 14.98,
+     "max_memory_mb": 102.0,
+     "init_ms": 284.78
+    },
+    {
+     "duration_ms": 23.31,
+     "max_memory_mb": 102.0,
+     "init_ms": 322.88
+    },
+    {
+     "duration_ms": 15.13,
+     "max_memory_mb": 102.0,
+     "init_ms": 313.3
+    },
+    {
+     "duration_ms": 18.25,
+     "max_memory_mb": 102.0,
+     "init_ms": 298.01
+    },
+    {
+     "duration_ms": 15.93,
+     "max_memory_mb": 102.0,
+     "init_ms": 298.62
+    },
+    {
+     "duration_ms": 23.73,
+     "max_memory_mb": 102.0,
+     "init_ms": 352.87
+    },
+    {
+     "duration_ms": 16.2,
+     "max_memory_mb": 102.0,
+     "init_ms": 287.44
+    },
+    {
+     "duration_ms": 17.07,
+     "max_memory_mb": 102.0,
+     "init_ms": 314.2
+    },
+    {
+     "duration_ms": 15.25,
+     "max_memory_mb": 102.0,
+     "init_ms": 297.56
+    },
+    {
+     "duration_ms": 16.82,
+     "max_memory_mb": 102.0,
+     "init_ms": 311.6
+    },
+    {
+     "duration_ms": 15.08,
+     "max_memory_mb": 102.0,
+     "init_ms": 314.26
+    },
+    {
+     "duration_ms": 15.15,
+     "max_memory_mb": 101.0,
+     "init_ms": 294.0
+    },
+    {
+     "duration_ms": 16.42,
+     "max_memory_mb": 102.0,
+     "init_ms": 308.05
+    },
+    {
+     "duration_ms": 15.71,
+     "max_memory_mb": 102.0,
+     "init_ms": 308.46
+    },
+    {
+     "duration_ms": 15.76,
+     "max_memory_mb": 102.0,
+     "init_ms": 360.01
+    },
+    {
+     "duration_ms": 15.93,
+     "max_memory_mb": 102.0,
+     "init_ms": 302.98
+    },
+    {
+     "duration_ms": 14.8,
+     "max_memory_mb": 102.0,
+     "init_ms": 319.33
+    }
+   ],
+   "warm": [
+    {
+     "duration_ms": 17.77,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 14.15,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.06,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.59,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 16.56,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.34,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.49,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.23,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.43,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.29,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 14.2,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.61,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.48,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.82,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.85,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.64,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.25,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 21.6,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.65,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.58,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.01,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.79,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.94,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.46,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.3,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.34,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.12,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.46,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.35,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.61,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.97,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.67,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 21.37,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.56,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.38,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 16.57,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.6,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.49,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.09,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.21,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.37,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.06,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.34,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 16.97,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.73,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.22,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.41,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.16,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.91,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.56,
+     "max_memory_mb": 102.0
+    }
+   ]
+  },
+  {
+   "name": "lean-1048576",
+   "memory": 1024,
+   "cold": [
+    {
+     "duration_ms": 24.59,
+     "max_memory_mb": 102.0,
+     "init_ms": 478.28
+    },
+    {
+     "duration_ms": 15.76,
+     "max_memory_mb": 102.0,
+     "init_ms": 355.36
+    },
+    {
+     "duration_ms": 16.3,
+     "max_memory_mb": 102.0,
+     "init_ms": 293.22
+    },
+    {
+     "duration_ms": 12.62,
+     "max_memory_mb": 102.0,
+     "init_ms": 309.98
+    },
+    {
+     "duration_ms": 15.43,
+     "max_memory_mb": 102.0,
+     "init_ms": 299.64
+    },
+    {
+     "duration_ms": 15.86,
+     "max_memory_mb": 102.0,
+     "init_ms": 308.83
+    },
+    {
+     "duration_ms": 17.18,
+     "max_memory_mb": 102.0,
+     "init_ms": 288.47
+    },
+    {
+     "duration_ms": 15.37,
+     "max_memory_mb": 102.0,
+     "init_ms": 315.48
+    },
+    {
+     "duration_ms": 24.68,
+     "max_memory_mb": 102.0,
+     "init_ms": 382.96
+    },
+    {
+     "duration_ms": 15.51,
+     "max_memory_mb": 102.0,
+     "init_ms": 325.84
+    },
+    {
+     "duration_ms": 14.7,
+     "max_memory_mb": 102.0,
+     "init_ms": 316.14
+    },
+    {
+     "duration_ms": 16.04,
+     "max_memory_mb": 102.0,
+     "init_ms": 312.97
+    },
+    {
+     "duration_ms": 17.83,
+     "max_memory_mb": 102.0,
+     "init_ms": 300.25
+    },
+    {
+     "duration_ms": 20.1,
+     "max_memory_mb": 102.0,
+     "init_ms": 305.63
+    },
+    {
+     "duration_ms": 14.68,
+     "max_memory_mb": 102.0,
+     "init_ms": 286.31
+    },
+    {
+     "duration_ms": 21.49,
+     "max_memory_mb": 102.0,
+     "init_ms": 358.51
+    },
+    {
+     "duration_ms": 14.88,
+     "max_memory_mb": 102.0,
+     "init_ms": 337.86
+    },
+    {
+     "duration_ms": 25.29,
+     "max_memory_mb": 102.0,
+     "init_ms": 317.61
+    },
+    {
+     "duration_ms": 16.45,
+     "max_memory_mb": 102.0,
+     "init_ms": 348.52
+    },
+    {
+     "duration_ms": 20.04,
+     "max_memory_mb": 102.0,
+     "init_ms": 318.38
+    }
+   ],
+   "warm": [
+    {
+     "duration_ms": 14.04,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.47,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.99,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.26,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.27,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.92,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.36,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.36,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.33,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.99,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.66,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.38,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 21.42,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.2,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.48,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.27,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 14.49,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.5,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.36,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.14,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.2,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.98,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.06,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.02,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.3,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.16,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.28,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.34,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.02,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 14.97,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 14.23,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.52,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.09,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.02,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 15.25,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 14.3,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.87,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.71,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.02,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.2,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 15.35,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 21.33,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 17.51,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.09,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.96,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.73,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.96,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 13.22,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 18.63,
+     "max_memory_mb": 102.0
+    },
+    {
+     "duration_ms": 12.69,
+     "max_memory_mb": 102.0
+    }
+   ]
+  },
+  {
+   "name": "python",
+   "memory": 128,
+   "cold": [
+    {
+     "duration_ms": 2.2,
+     "max_memory_mb": 31.0,
+     "init_ms": 97.08
+    },
+    {
+     "duration_ms": 2.05,
+     "max_memory_mb": 31.0,
+     "init_ms": 81.59
+    },
+    {
+     "duration_ms": 2.07,
+     "max_memory_mb": 32.0,
+     "init_ms": 93.1
+    },
+    {
+     "duration_ms": 1.77,
+     "max_memory_mb": 31.0,
+     "init_ms": 78.93
+    },
+    {
+     "duration_ms": 1.98,
+     "max_memory_mb": 31.0,
+     "init_ms": 84.56
+    },
+    {
+     "duration_ms": 2.27,
+     "max_memory_mb": 31.0,
+     "init_ms": 83.77
+    },
+    {
+     "duration_ms": 1.99,
+     "max_memory_mb": 31.0,
+     "init_ms": 79.99
+    },
+    {
+     "duration_ms": 2.05,
+     "max_memory_mb": 31.0,
+     "init_ms": 81.0
+    },
+    {
+     "duration_ms": 1.96,
+     "max_memory_mb": 31.0,
+     "init_ms": 77.83
+    },
+    {
+     "duration_ms": 1.89,
+     "max_memory_mb": 31.0,
+     "init_ms": 78.79
+    },
+    {
+     "duration_ms": 2.14,
+     "max_memory_mb": 32.0,
+     "init_ms": 80.36
+    },
+    {
+     "duration_ms": 2.19,
+     "max_memory_mb": 31.0,
+     "init_ms": 81.81
+    },
+    {
+     "duration_ms": 2.58,
+     "max_memory_mb": 31.0,
+     "init_ms": 93.95
+    },
+    {
+     "duration_ms": 1.9,
+     "max_memory_mb": 31.0,
+     "init_ms": 87.42
+    },
+    {
+     "duration_ms": 2.0,
+     "max_memory_mb": 31.0,
+     "init_ms": 87.05
+    },
+    {
+     "duration_ms": 2.05,
+     "max_memory_mb": 32.0,
+     "init_ms": 88.23
+    },
+    {
+     "duration_ms": 6.43,
+     "max_memory_mb": 31.0,
+     "init_ms": 67.23
+    },
+    {
+     "duration_ms": 2.19,
+     "max_memory_mb": 31.0,
+     "init_ms": 83.06
+    },
+    {
+     "duration_ms": 2.0,
+     "max_memory_mb": 31.0,
+     "init_ms": 82.49
+    },
+    {
+     "duration_ms": 2.15,
+     "max_memory_mb": 31.0,
+     "init_ms": 83.48
+    }
+   ],
+   "warm": [
+    {
+     "duration_ms": 1.6,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.49,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.51,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.37,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.49,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.49,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.59,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.49,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.48,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.49,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 7.33,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.54,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.95,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.34,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.39,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.52,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.33,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.4,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.37,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.47,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.46,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.41,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.43,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.36,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.47,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.54,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.53,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.68,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.48,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.62,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.59,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.41,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.36,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.39,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.41,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.5,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.35,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.55,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.51,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.62,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.56,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.46,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.37,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.47,
+     "max_memory_mb": 31.0
+    }
+   ]
+  },
+  {
+   "name": "python",
+   "memory": 256,
+   "cold": [
+    {
+     "duration_ms": 1.75,
+     "max_memory_mb": 31.0,
+     "init_ms": 78.09
+    },
+    {
+     "duration_ms": 1.87,
+     "max_memory_mb": 31.0,
+     "init_ms": 77.9
+    },
+    {
+     "duration_ms": 2.27,
+     "max_memory_mb": 31.0,
+     "init_ms": 83.29
+    },
+    {
+     "duration_ms": 1.98,
+     "max_memory_mb": 31.0,
+     "init_ms": 88.67
+    },
+    {
+     "duration_ms": 1.93,
+     "max_memory_mb": 31.0,
+     "init_ms": 67.81
+    },
+    {
+     "duration_ms": 1.91,
+     "max_memory_mb": 31.0,
+     "init_ms": 80.1
+    },
+    {
+     "duration_ms": 2.0,
+     "max_memory_mb": 31.0,
+     "init_ms": 66.08
+    },
+    {
+     "duration_ms": 2.13,
+     "max_memory_mb": 32.0,
+     "init_ms": 86.06
+    },
+    {
+     "duration_ms": 1.86,
+     "max_memory_mb": 32.0,
+     "init_ms": 69.59
+    },
+    {
+     "duration_ms": 2.08,
+     "max_memory_mb": 31.0,
+     "init_ms": 92.21
+    },
+    {
+     "duration_ms": 1.95,
+     "max_memory_mb": 31.0,
+     "init_ms": 77.94
+    },
+    {
+     "duration_ms": 2.35,
+     "max_memory_mb": 32.0,
+     "init_ms": 105.08
+    },
+    {
+     "duration_ms": 2.08,
+     "max_memory_mb": 31.0,
+     "init_ms": 82.36
+    },
+    {
+     "duration_ms": 2.0,
+     "max_memory_mb": 31.0,
+     "init_ms": 69.49
+    },
+    {
+     "duration_ms": 1.84,
+     "max_memory_mb": 31.0,
+     "init_ms": 77.83
+    },
+    {
+     "duration_ms": 2.04,
+     "max_memory_mb": 32.0,
+     "init_ms": 94.52
+    },
+    {
+     "duration_ms": 1.92,
+     "max_memory_mb": 31.0,
+     "init_ms": 92.97
+    },
+    {
+     "duration_ms": 2.04,
+     "max_memory_mb": 31.0,
+     "init_ms": 82.56
+    },
+    {
+     "duration_ms": 2.18,
+     "max_memory_mb": 32.0,
+     "init_ms": 84.7
+    },
+    {
+     "duration_ms": 1.97,
+     "max_memory_mb": 31.0,
+     "init_ms": 72.28
+    }
+   ],
+   "warm": [
+    {
+     "duration_ms": 1.39,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.32,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.36,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.37,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.33,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.29,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.29,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.3,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.31,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.28,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.76,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.63,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.38,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.33,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.45,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.44,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.25,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.31,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.3,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.38,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.25,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.36,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.27,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.33,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.24,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.34,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.19,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.26,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.24,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.27,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.47,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.33,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.35,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.33,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.31,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.34,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.29,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.33,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.24,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.46,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.26,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.31,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.22,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.39,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.15,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.2,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.28,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.27,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.26,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.28,
+     "max_memory_mb": 31.0
+    }
+   ]
+  },
+  {
+   "name": "python",
+   "memory": 512,
+   "cold": [
+    {
+     "duration_ms": 1.91,
+     "max_memory_mb": 31.0,
+     "init_ms": 78.61
+    },
+    {
+     "duration_ms": 1.94,
+     "max_memory_mb": 31.0,
+     "init_ms": 85.05
+    },
+    {
+     "duration_ms": 1.78,
+     "max_memory_mb": 31.0,
+     "init_ms": 86.01
+    },
+    {
+     "duration_ms": 1.96,
+     "max_memory_mb": 32.0,
+     "init_ms": 78.2
+    },
+    {
+     "duration_ms": 2.12,
+     "max_memory_mb": 31.0,
+     "init_ms": 82.18
+    },
+    {
+     "duration_ms": 2.1,
+     "max_memory_mb": 32.0,
+     "init_ms": 80.53
+    },
+    {
+     "duration_ms": 1.99,
+     "max_memory_mb": 31.0,
+     "init_ms": 97.81
+    },
+    {
+     "duration_ms": 2.0,
+     "max_memory_mb": 32.0,
+     "init_ms": 79.84
+    },
+    {
+     "duration_ms": 2.01,
+     "max_memory_mb": 32.0,
+     "init_ms": 85.28
+    },
+    {
+     "duration_ms": 1.98,
+     "max_memory_mb": 32.0,
+     "init_ms": 81.24
+    },
+    {
+     "duration_ms": 2.11,
+     "max_memory_mb": 32.0,
+     "init_ms": 81.92
+    },
+    {
+     "duration_ms": 1.9,
+     "max_memory_mb": 31.0,
+     "init_ms": 75.1
+    },
+    {
+     "duration_ms": 1.79,
+     "max_memory_mb": 31.0,
+     "init_ms": 80.4
+    },
+    {
+     "duration_ms": 2.15,
+     "max_memory_mb": 32.0,
+     "init_ms": 84.81
+    },
+    {
+     "duration_ms": 1.84,
+     "max_memory_mb": 31.0,
+     "init_ms": 77.43
+    },
+    {
+     "duration_ms": 2.05,
+     "max_memory_mb": 32.0,
+     "init_ms": 79.33
+    },
+    {
+     "duration_ms": 1.95,
+     "max_memory_mb": 32.0,
+     "init_ms": 68.6
+    },
+    {
+     "duration_ms": 1.9,
+     "max_memory_mb": 32.0,
+     "init_ms": 79.18
+    },
+    {
+     "duration_ms": 2.15,
+     "max_memory_mb": 32.0,
+     "init_ms": 85.61
+    },
+    {
+     "duration_ms": 2.42,
+     "max_memory_mb": 31.0,
+     "init_ms": 78.73
+    }
+   ],
+   "warm": [
+    {
+     "duration_ms": 1.67,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.39,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.38,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.48,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.52,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.39,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.5,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.5,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.66,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.52,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.39,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 3.65,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.5,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.62,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.52,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.37,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.51,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.4,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.4,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.38,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.57,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.58,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.35,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.51,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.52,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.49,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.5,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.36,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.79,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.36,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.79,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 2.39,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.53,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.41,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.63,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.5,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.41,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.32,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.51,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.38,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.35,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.43,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.44,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.37,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.33,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.36,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.8,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.3,
+     "max_memory_mb": 31.0
+    }
+   ]
+  },
+  {
+   "name": "python",
+   "memory": 1024,
+   "cold": [
+    {
+     "duration_ms": 2.23,
+     "max_memory_mb": 31.0,
+     "init_ms": 83.61
+    },
+    {
+     "duration_ms": 1.86,
+     "max_memory_mb": 32.0,
+     "init_ms": 73.73
+    },
+    {
+     "duration_ms": 2.48,
+     "max_memory_mb": 31.0,
+     "init_ms": 82.43
+    },
+    {
+     "duration_ms": 1.94,
+     "max_memory_mb": 31.0,
+     "init_ms": 79.54
+    },
+    {
+     "duration_ms": 2.22,
+     "max_memory_mb": 32.0,
+     "init_ms": 84.4
+    },
+    {
+     "duration_ms": 1.98,
+     "max_memory_mb": 31.0,
+     "init_ms": 84.48
+    },
+    {
+     "duration_ms": 2.12,
+     "max_memory_mb": 31.0,
+     "init_ms": 87.6
+    },
+    {
+     "duration_ms": 1.84,
+     "max_memory_mb": 32.0,
+     "init_ms": 80.72
+    },
+    {
+     "duration_ms": 1.83,
+     "max_memory_mb": 32.0,
+     "init_ms": 85.3
+    },
+    {
+     "duration_ms": 2.19,
+     "max_memory_mb": 31.0,
+     "init_ms": 98.46
+    },
+    {
+     "duration_ms": 2.2,
+     "max_memory_mb": 32.0,
+     "init_ms": 93.17
+    },
+    {
+     "duration_ms": 2.14,
+     "max_memory_mb": 31.0,
+     "init_ms": 81.75
+    },
+    {
+     "duration_ms": 2.26,
+     "max_memory_mb": 31.0,
+     "init_ms": 104.25
+    },
+    {
+     "duration_ms": 2.04,
+     "max_memory_mb": 31.0,
+     "init_ms": 81.46
+    },
+    {
+     "duration_ms": 1.89,
+     "max_memory_mb": 31.0,
+     "init_ms": 78.47
+    },
+    {
+     "duration_ms": 1.94,
+     "max_memory_mb": 31.0,
+     "init_ms": 80.11
+    },
+    {
+     "duration_ms": 2.02,
+     "max_memory_mb": 31.0,
+     "init_ms": 79.47
+    },
+    {
+     "duration_ms": 2.88,
+     "max_memory_mb": 31.0,
+     "init_ms": 84.1
+    },
+    {
+     "duration_ms": 1.94,
+     "max_memory_mb": 31.0,
+     "init_ms": 69.77
+    },
+    {
+     "duration_ms": 2.39,
+     "max_memory_mb": 31.0,
+     "init_ms": 81.5
+    }
+   ],
+   "warm": [
+    {
+     "duration_ms": 1.44,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.5,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.56,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.43,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.61,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.39,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.5,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.45,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.32,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.63,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.46,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.41,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.38,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.35,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.52,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.49,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.36,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.41,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.46,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.33,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.32,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.37,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.72,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.42,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.37,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.52,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.32,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.4,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.52,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.37,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.38,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.43,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.87,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.32,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.37,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.35,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.3,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.45,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.48,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.48,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.4,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.39,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.32,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.46,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.41,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.46,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.38,
+     "max_memory_mb": 31.0
+    },
+    {
+     "duration_ms": 1.41,
+     "max_memory_mb": 31.0
+    }
+   ]
+  }
+ ]
+}
