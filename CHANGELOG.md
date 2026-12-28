@@ -2,11 +2,23 @@
 
 ## Unreleased
 
+## 0.2.0
+
+The runtime now talks to the Runtime API with its own HTTP client, which makes warm invocations much faster.
+
+### Breaking changes
+
+- `curlTransport` is replaced by `socketTransport : IO Transport`. Code that only calls `Lambda.run` needs no change.
+
+### Changes
+
 - Reorganize the repository: each sample keeps its CDK project in `examples/<name>/infra/`, the consumer template moves to `examples/template/`, the image definition to `docker/Dockerfile`, the contributing and security guides to `.github/`, and the library sources to `lean/`. Module names and the `require` line are unchanged. The `v0.1.0` tag keeps the old paths.
 - Move the handling of one invocation into `stepWith`, written against abstract effects. `Lambda.step` behaves as before.
 - Prove properties of that code: one POST attempt per usable request ID with no retry, no handler call for rejected events, and safe characters in accepted identifiers.
 - Add `scripts/aws-bench.py`, which measures cold starts, warm duration and memory of a deployed function.
 - Replace the curl transport with an HTTP client written in Lean, to avoid starting two processes per invocation. `curlTransport` is replaced by `socketTransport : IO Transport`. The runtime no longer needs curl in the image.
+- Read the Runtime API response in units of up to 1 MiB, which keeps large events fast on low-memory functions.
+- Verify on AWS (x86_64, ap-northeast-1) that the image runs from 128 MiB with `LEAN_STACK_SIZE_KB=8192`. Measurements are in `docs/investigations/`.
 
 ## 0.1.0
 
