@@ -29,4 +29,4 @@ Lean 4.37.1 gives each thread a 1 GiB stack on 64-bit systems (`src/runtime/thre
 - With the fix the image runs at 128 MiB. Without it, it fails at 512 MiB and below.
 - The Python init time is not a like-for-like comparison: it is a zip on a managed runtime, and Lean is a container image.
 - Warm duration falls as memory (and with it CPU) rises, so it is CPU bound. The suspected cost is starting a curl process for each Runtime API call. This is not measured.
-- Not covered: large events at 128 MiB, other regions, ARM64.
+- Not covered: other regions, ARM64. Large events at 128 MiB are in `2026-12-warm-duration.md`.

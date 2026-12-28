@@ -1,0 +1,928 @@
+{
+ "region": "ap-northeast-1",
+ "memory_mib": 128,
+ "lean_client": [
+  {
+   "size": 1000000,
+   "env": 0,
+   "i": 0,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 520.92,
+   "max_memory_mb": 94.0,
+   "init_ms": 218.36
+  },
+  {
+   "size": 1000000,
+   "env": 0,
+   "i": 1,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 371.82,
+   "max_memory_mb": 95.0
+  },
+  {
+   "size": 1000000,
+   "env": 0,
+   "i": 2,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 362.47,
+   "max_memory_mb": 97.0
+  },
+  {
+   "size": 1000000,
+   "env": 0,
+   "i": 3,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 338.86,
+   "max_memory_mb": 98.0
+  },
+  {
+   "size": 1000000,
+   "env": 0,
+   "i": 4,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 359.5,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 1000000,
+   "env": 1,
+   "i": 0,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 536.24,
+   "max_memory_mb": 96.0,
+   "init_ms": 263.27
+  },
+  {
+   "size": 1000000,
+   "env": 1,
+   "i": 1,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 380.5,
+   "max_memory_mb": 98.0
+  },
+  {
+   "size": 1000000,
+   "env": 1,
+   "i": 2,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 339.39,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 1000000,
+   "env": 1,
+   "i": 3,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 357.15,
+   "max_memory_mb": 101.0
+  },
+  {
+   "size": 1000000,
+   "env": 1,
+   "i": 4,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 375.82,
+   "max_memory_mb": 106.0
+  },
+  {
+   "size": 1000000,
+   "env": 2,
+   "i": 0,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 490.35,
+   "max_memory_mb": 96.0,
+   "init_ms": 351.55
+  },
+  {
+   "size": 1000000,
+   "env": 2,
+   "i": 1,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 369.6,
+   "max_memory_mb": 96.0
+  },
+  {
+   "size": 1000000,
+   "env": 2,
+   "i": 2,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 378.28,
+   "max_memory_mb": 98.0
+  },
+  {
+   "size": 1000000,
+   "env": 2,
+   "i": 3,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 373.41,
+   "max_memory_mb": 101.0
+  },
+  {
+   "size": 1000000,
+   "env": 2,
+   "i": 4,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 355.66,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 1000000,
+   "env": 3,
+   "i": 0,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 445.81,
+   "max_memory_mb": 94.0,
+   "init_ms": 305.06
+  },
+  {
+   "size": 1000000,
+   "env": 3,
+   "i": 1,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 326.02,
+   "max_memory_mb": 96.0
+  },
+  {
+   "size": 1000000,
+   "env": 3,
+   "i": 2,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 362.15,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 1000000,
+   "env": 3,
+   "i": 3,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 313.22,
+   "max_memory_mb": 101.0
+  },
+  {
+   "size": 1000000,
+   "env": 3,
+   "i": 4,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 340.78,
+   "max_memory_mb": 101.0
+  },
+  {
+   "size": 1000000,
+   "env": 4,
+   "i": 0,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 579.26,
+   "max_memory_mb": 96.0,
+   "init_ms": 316.57
+  },
+  {
+   "size": 1000000,
+   "env": 4,
+   "i": 1,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 353.41,
+   "max_memory_mb": 96.0
+  },
+  {
+   "size": 1000000,
+   "env": 4,
+   "i": 2,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 317.36,
+   "max_memory_mb": 97.0
+  },
+  {
+   "size": 1000000,
+   "env": 4,
+   "i": 3,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 383.63,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 1000000,
+   "env": 4,
+   "i": 4,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 326.98,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 6000000,
+   "env": 0,
+   "i": 0,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 3382.79,
+   "max_memory_mb": 103.0,
+   "init_ms": 294.93
+  },
+  {
+   "size": 6000000,
+   "env": 0,
+   "i": 1,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2950.44,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 0,
+   "i": 2,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2831.1,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 0,
+   "i": 3,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2872.15,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 0,
+   "i": 4,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2914.93,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 1,
+   "i": 0,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 3424.14,
+   "max_memory_mb": 101.0,
+   "init_ms": 317.83
+  },
+  {
+   "size": 6000000,
+   "env": 1,
+   "i": 1,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 3021.72,
+   "max_memory_mb": 101.0
+  },
+  {
+   "size": 6000000,
+   "env": 1,
+   "i": 2,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2910.24,
+   "max_memory_mb": 101.0
+  },
+  {
+   "size": 6000000,
+   "env": 1,
+   "i": 3,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2897.2,
+   "max_memory_mb": 101.0
+  },
+  {
+   "size": 6000000,
+   "env": 1,
+   "i": 4,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2954.66,
+   "max_memory_mb": 101.0
+  },
+  {
+   "size": 6000000,
+   "env": 2,
+   "i": 0,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 3319.1,
+   "max_memory_mb": 102.0,
+   "init_ms": 274.35
+  },
+  {
+   "size": 6000000,
+   "env": 2,
+   "i": 1,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 3132.31,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 2,
+   "i": 2,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 3048.36,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 2,
+   "i": 3,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 3006.36,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 2,
+   "i": 4,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2976.47,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 3,
+   "i": 0,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 3320.17,
+   "max_memory_mb": 102.0,
+   "init_ms": 305.43
+  },
+  {
+   "size": 6000000,
+   "env": 3,
+   "i": 1,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2966.37,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 3,
+   "i": 2,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2911.47,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 3,
+   "i": 3,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2913.4,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 3,
+   "i": 4,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2899.8,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 4,
+   "i": 0,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 3286.53,
+   "max_memory_mb": 100.0,
+   "init_ms": 274.54
+  },
+  {
+   "size": 6000000,
+   "env": 4,
+   "i": 1,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2910.55,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 6000000,
+   "env": 4,
+   "i": 2,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2728.17,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 6000000,
+   "env": 4,
+   "i": 3,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2755.32,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 6000000,
+   "env": 4,
+   "i": 4,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2934.02,
+   "max_memory_mb": 100.0
+  }
+ ],
+ "curl": [
+  {
+   "size": 1000000,
+   "env": 0,
+   "i": 0,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 671.53,
+   "max_memory_mb": 100.0,
+   "init_ms": 1109.62
+  },
+  {
+   "size": 1000000,
+   "env": 0,
+   "i": 1,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 558.29,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 1000000,
+   "env": 0,
+   "i": 2,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 560.62,
+   "max_memory_mb": 101.0
+  },
+  {
+   "size": 1000000,
+   "env": 0,
+   "i": 3,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 533.31,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 1000000,
+   "env": 0,
+   "i": 4,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 540.07,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 1000000,
+   "env": 1,
+   "i": 0,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 684.04,
+   "max_memory_mb": 102.0,
+   "init_ms": 311.64
+  },
+  {
+   "size": 1000000,
+   "env": 1,
+   "i": 1,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 568.11,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 1000000,
+   "env": 1,
+   "i": 2,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 531.26,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 1000000,
+   "env": 1,
+   "i": 3,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 544.84,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 1000000,
+   "env": 1,
+   "i": 4,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 565.55,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 1000000,
+   "env": 2,
+   "i": 0,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 682.34,
+   "max_memory_mb": 100.0,
+   "init_ms": 387.05
+  },
+  {
+   "size": 1000000,
+   "env": 2,
+   "i": 1,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 535.09,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 1000000,
+   "env": 2,
+   "i": 2,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 541.18,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 1000000,
+   "env": 2,
+   "i": 3,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 535.63,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 1000000,
+   "env": 2,
+   "i": 4,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 532.6,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 1000000,
+   "env": 3,
+   "i": 0,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 633.62,
+   "max_memory_mb": 102.0,
+   "init_ms": 284.44
+  },
+  {
+   "size": 1000000,
+   "env": 3,
+   "i": 1,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 557.55,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 1000000,
+   "env": 3,
+   "i": 2,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 507.13,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 1000000,
+   "env": 3,
+   "i": 3,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 519.57,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 1000000,
+   "env": 3,
+   "i": 4,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 514.12,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 1000000,
+   "env": 4,
+   "i": 0,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 662.15,
+   "max_memory_mb": 100.0,
+   "init_ms": 521.75
+  },
+  {
+   "size": 1000000,
+   "env": 4,
+   "i": 1,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 577.64,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 1000000,
+   "env": 4,
+   "i": 2,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 537.71,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 1000000,
+   "env": 4,
+   "i": 3,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 558.16,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 1000000,
+   "env": 4,
+   "i": 4,
+   "error": null,
+   "response_bytes": 1000022,
+   "duration_ms": 567.42,
+   "max_memory_mb": 100.0
+  },
+  {
+   "size": 6000000,
+   "env": 0,
+   "i": 0,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2756.87,
+   "max_memory_mb": 103.0,
+   "init_ms": 295.99
+  },
+  {
+   "size": 6000000,
+   "env": 0,
+   "i": 1,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2405.03,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 0,
+   "i": 2,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2492.81,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 0,
+   "i": 3,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2389.47,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 0,
+   "i": 4,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2454.98,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 1,
+   "i": 0,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2926.05,
+   "max_memory_mb": 103.0,
+   "init_ms": 331.14
+  },
+  {
+   "size": 6000000,
+   "env": 1,
+   "i": 1,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2512.52,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 1,
+   "i": 2,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2507.73,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 1,
+   "i": 3,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2454.56,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 1,
+   "i": 4,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2485.5,
+   "max_memory_mb": 103.0
+  },
+  {
+   "size": 6000000,
+   "env": 2,
+   "i": 0,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2853.93,
+   "max_memory_mb": 102.0,
+   "init_ms": 334.38
+  },
+  {
+   "size": 6000000,
+   "env": 2,
+   "i": 1,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2390.73,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 2,
+   "i": 2,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2506.18,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 2,
+   "i": 3,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2337.73,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 2,
+   "i": 4,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2384.73,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 3,
+   "i": 0,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2871.31,
+   "max_memory_mb": 104.0,
+   "init_ms": 312.98
+  },
+  {
+   "size": 6000000,
+   "env": 3,
+   "i": 1,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2417.34,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 6000000,
+   "env": 3,
+   "i": 2,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2430.91,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 6000000,
+   "env": 3,
+   "i": 3,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2428.93,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 6000000,
+   "env": 3,
+   "i": 4,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2369.76,
+   "max_memory_mb": 104.0
+  },
+  {
+   "size": 6000000,
+   "env": 4,
+   "i": 0,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2798.1,
+   "max_memory_mb": 102.0,
+   "init_ms": 284.47
+  },
+  {
+   "size": 6000000,
+   "env": 4,
+   "i": 1,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2460.75,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 4,
+   "i": 2,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2416.75,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 4,
+   "i": 3,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2392.39,
+   "max_memory_mb": 102.0
+  },
+  {
+   "size": 6000000,
+   "env": 4,
+   "i": 4,
+   "error": null,
+   "response_bytes": 6000022,
+   "duration_ms": 2460.8,
+   "max_memory_mb": 102.0
+  }
+ ]
+}
