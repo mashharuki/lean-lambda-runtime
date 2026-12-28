@@ -66,6 +66,10 @@ private def withLimit (limit : Option Time.Millisecond.Offset) (action : Async Î
   finally
     timer.stop
 
+/-- The most one read returns. Every read is a round trip through the event loop, which is slow
+with the small CPU share of a low-memory function. See `docs/investigations`. -/
+private def receiveBytes : UInt64 := 1024 * 1024
+
 /-- A Runtime API client over one TCP connection at a time.
 
 Each POST opens a new connection, so a connection that idled while the handler ran is never used
@@ -89,7 +93,7 @@ def socketTransport : IO Transport := do
           current.set (some client)
           pure client
       client.sendAll request
-      Wire.readResponse (client.recv? 65536) maxEventBytes
+      Wire.readResponse (client.recv? receiveBytes) maxEventBytes
     let response â† try
       (withLimit (payload.map fun _ => 15000) exchange).block
     catch _ =>

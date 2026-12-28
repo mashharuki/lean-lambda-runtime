@@ -94,6 +94,8 @@ private def readChunked (recv : m (Option ByteArray)) (limit : Nat) (b : Buffer)
     b := afterSize
     if size == 0 then break
     if body.size + size > limit then return none
+    -- The Runtime API sends a large event as one chunk. Its size is already within `limit`.
+    if body.isEmpty then body := .emptyWithCapacity size
     let (grown, afterData) ← readExact recv b size body
     body := grown
     let (empty, afterEnd) ← readLine recv afterData
