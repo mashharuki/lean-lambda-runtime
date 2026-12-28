@@ -14,8 +14,8 @@ Run a typed Lean 4 handler on AWS Lambda. This library handles the Runtime API p
 
 ```mermaid
 flowchart LR
-  API[AWS Lambda Runtime API] <-->|HTTP| Curl[curl transport]
-  Curl <--> Loop[Lean invocation loop]
+  API[AWS Lambda Runtime API] <-->|HTTP| Http[Lean HTTP client]
+  Http <--> Loop[Lean invocation loop]
   Loop -->|context and decoded event| Handler[Typed Lean handler]
   Handler -->|result or IO error| Loop
 ```
@@ -47,11 +47,11 @@ require «lean-lambda-runtime» from git
   "https://github.com/mashharuki/lean-lambda-runtime.git" @ "v0.1.0"
 ```
 
-Then `import AwsLambda`. The image that runs the executable needs curl 8.4 or newer, and should set `LEAN_STACK_SIZE_KB=8192` (see the template Dockerfile). The setting also bounds the handler's own recursion: deep recursion that fits in Lean's 1 GiB default aborts the process with a stack overflow, which the runtime cannot report as `HandlerError`. Raise the value for such handlers.
+Then `import AwsLambda`. `v0.1.0` calls the Runtime API with curl, so its image needs curl 8.4 or newer. `main` no longer uses curl for this. The image that runs the executable should set `LEAN_STACK_SIZE_KB=8192` (see the template Dockerfile). The setting also bounds the handler's own recursion: deep recursion that fits in Lean's 1 GiB default aborts the process with a stack overflow, which the runtime cannot report as `HandlerError`. Raise the value for such handlers.
 
 ## Work on this repository
 
-From the repository root, use GNU Make, elan (Lean toolchain manager), curl 8.4 or newer and Python 3:
+From the repository root, use GNU Make, elan (Lean toolchain manager), curl and Python 3:
 
 ```sh
 make test
@@ -136,9 +136,9 @@ The stack outputs the function and log group names. It provisions a 1024 MiB fun
 
 ## Verification and known limitations
 
-Kernel-checked theorems cover `stepWith`, the code that handles each invocation: a usable request ID gets exactly one POST attempt, a failed POST is not retried, and rejected events never reach the handler. They depend only on Lean's standard axioms. Two earlier theorems about a pure lifecycle model have no axiom dependencies. The `serve` loop as a whole, the C binding, compiler, curl, network and AWS environment are outside these proofs. [Specification](website/docs/specification.md)
+Kernel-checked theorems cover `stepWith`, the code that handles each invocation: a usable request ID gets exactly one POST attempt, a failed POST is not retried, and rejected events never reach the handler. They depend only on Lean's standard axioms. Two earlier theorems about a pure lifecycle model have no axiom dependencies. The `serve` loop as a whole, the C binding, compiler, HTTP client, network and AWS environment are outside these proofs. [Specification](website/docs/specification.md)
 
-The MVP processes one complete UTF-8 JSON event at a time. The curl transport stages each body in a temporary file and enforces a 6 MiB download limit. A larger event with a valid request ID receives an EventTooLarge error. A response over 6 MiB is reported as ResponseTooLarge. Accepted events are decoded in memory. JSON structure and handler allocations also affect peak memory. Fatal process errors and Lambda timeouts can interrupt a handler. A lost POST acknowledgement ends the worker. Delivery and application side effects require application-level idempotency. The MVP supports a host:port Runtime API authority and a single compiled handler per image. The Hello World image ran successfully on Lambda at 768 MiB and above and aborted with `failed to create thread` at 512 MiB and below. The likely cause is the 1 GiB stack that Lean reserves per thread. The image now sets `LEAN_STACK_SIZE_KB=8192`; this has not yet been verified on AWS. `make rie` runs under a 256 MiB container limit, which does not reproduce the abort, but it checks that the large stacks are gone. ARM64, streaming and production performance remain unverified.
+The MVP processes one complete UTF-8 JSON event at a time. The HTTP client reads each body in memory over one TCP connection per invocation and enforces a 6 MiB limit on events. A larger event with a valid request ID receives an EventTooLarge error. A response over 6 MiB is reported as ResponseTooLarge. Accepted events are decoded in memory. JSON structure and handler allocations also affect peak memory. Fatal process errors and Lambda timeouts can interrupt a handler. A lost POST acknowledgement ends the worker. Delivery and application side effects require application-level idempotency. The MVP supports a host:port Runtime API authority and a single compiled handler per image. The Hello World image ran successfully on Lambda at 768 MiB and above and aborted with `failed to create thread` at 512 MiB and below. The likely cause is the 1 GiB stack that Lean reserves per thread. The image now sets `LEAN_STACK_SIZE_KB=8192`, with which it runs at 128 MiB (verified on Lambda, x86_64, ap-northeast-1). `make rie` runs under a 256 MiB container limit, which does not reproduce the abort, but it checks that the large stacks are gone. ARM64, streaming and production performance remain unverified. [Measurements](docs/investigations)
 
 ## Project guide
 

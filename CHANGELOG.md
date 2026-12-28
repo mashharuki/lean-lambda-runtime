@@ -5,6 +5,8 @@
 - Reorganize the repository: each sample keeps its CDK project in `examples/<name>/infra/`, the consumer template moves to `examples/template/`, the image definition to `docker/Dockerfile`, the contributing and security guides to `.github/`, and the library sources to `lean/`. Module names and the `require` line are unchanged. The `v0.1.0` tag keeps the old paths.
 - Move the handling of one invocation into `stepWith`, written against abstract effects. `Lambda.step` behaves as before.
 - Prove properties of that code: one POST attempt per usable request ID with no retry, no handler call for rejected events, and safe characters in accepted identifiers.
+- Add `scripts/aws-bench.py`, which measures cold starts, warm duration and memory of a deployed function.
+- Replace the curl transport with an HTTP client written in Lean, to avoid starting two processes per invocation. `curlTransport` is replaced by `socketTransport : IO Transport`. The runtime no longer needs curl in the image.
 
 ## 0.1.0
 

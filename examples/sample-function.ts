@@ -44,7 +44,7 @@ export function addSampleFunction(
     ),
     architecture: lambda.Architecture.X86_64,
     timeout: Duration.seconds(15),
-    // The Lean runtime fails to create threads on Lambda at 256-512 MiB (verified working from 768 MiB).
+    // Runs from 128 MiB with LEAN_STACK_SIZE_KB=8192 (set in the image). More memory also means more CPU.
     memorySize: 1024,
     role,
     logGroup: group,

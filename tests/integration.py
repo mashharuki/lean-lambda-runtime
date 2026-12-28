@@ -6,8 +6,9 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -216,6 +217,105 @@ class RuntimeTests(unittest.TestCase):
     def test_missing_or_unsafe_id(self):
         for request_id in (None, "../wrong"):
             self.assertEqual(run([(request_id, b"{}")]), [("GET", ROOT + "next")])
+
+    def test_kept_alive_chunked_api(self):
+        connections, calls = [], []
+        events = iter([("a", b'{"name":"Lean"}'), ("b", b'{"name":"again"}')])
+
+        class Api(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def log_message(self, *args):
+                pass
+
+            def setup(self):
+                super().setup()
+                connections.append(self.client_address)
+
+            def do_GET(self):
+                calls.append(("GET", self.client_address))
+                event = next(events, None)
+                if event is None:
+                    self.send_error(503)
+                    return
+                request_id, payload = event
+                self.send_response(200)
+                self.send_header("Lambda-Runtime-Aws-Request-Id", request_id)
+                self.send_header("Lambda-Runtime-Deadline-Ms", "800")
+                self.send_header("Lambda-Runtime-Invoked-Function-Arn", "arn:test")
+                self.send_header("Transfer-Encoding", "chunked")
+                self.end_headers()
+                for byte in payload:
+                    self.wfile.write(b"1\r\n" + bytes([byte]) + b"\r\n")
+                    self.wfile.flush()
+                self.wfile.write(b"0\r\n\r\n")
+
+            def do_POST(self):
+                calls.append(("POST", self.client_address, json.loads(
+                    self.rfile.read(int(self.headers["Content-Length"])))))
+                self.send_response(202)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+
+        with ThreadingHTTPServer(("127.0.0.1", 0), Api) as server:
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                env = dict(os.environ, AWS_LAMBDA_RUNTIME_API=f"localhost:{server.server_port}")
+                subprocess.run([BIN_DIR / "hello"], env=env, capture_output=True, timeout=30)
+            finally:
+                server.shutdown()
+                thread.join()
+        self.assertEqual([call[0] for call in calls], ["GET", "POST", "GET", "POST", "GET"])
+        self.assertEqual([call[2] for call in calls if call[0] == "POST"],
+                         [{"message": "Hello, Lean!"}, {"message": "Hello, again!"}])
+        # Each POST opens a connection, and the following poll reuses it.
+        ports = [call[1] for call in calls]
+        self.assertEqual(ports[1], ports[2])
+        self.assertEqual(ports[3], ports[4])
+        self.assertEqual(len(connections), 3)
+
+    def test_unanswered_post_ends_worker_after_15_seconds(self):
+        release = threading.Event()
+        posts = []
+
+        class Api(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                payload = b'{"name":"Lean"}'
+                self.send_response(200)
+                self.send_header("Lambda-Runtime-Aws-Request-Id", "slow")
+                self.send_header("Lambda-Runtime-Deadline-Ms", "800")
+                self.send_header("Lambda-Runtime-Invoked-Function-Arn", "arn:test")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+
+            def do_POST(self):
+                posts.append(self.path)
+                release.wait(40)
+                self.close_connection = True
+
+        with ThreadingHTTPServer(("127.0.0.1", 0), Api) as server:
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                env = dict(os.environ, AWS_LAMBDA_RUNTIME_API=f"127.0.0.1:{server.server_port}")
+                started = time.monotonic()
+                proc = subprocess.run([BIN_DIR / "hello"], env=env, capture_output=True, timeout=30)
+                elapsed = time.monotonic() - started
+            finally:
+                release.set()
+                server.shutdown()
+                thread.join()
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertGreaterEqual(elapsed, 14)
+        self.assertLess(elapsed, 20)
+        self.assertEqual(posts, [ROOT + "slow/response"])
 
 
 if __name__ == "__main__":

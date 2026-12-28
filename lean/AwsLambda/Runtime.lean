@@ -22,7 +22,8 @@ def serve [FromJson α] [ToJson β] (api : RuntimeApi)
 /-- Use this entry point to initialize shared resources or access invocation metadata. -/
 def runWithInit [FromJson α] [ToJson β] (prepare : IO (Context → α → IO β)) : IO Unit := do
   let authority ← IO.getEnv "AWS_LAMBDA_RUNTIME_API"
-  let some api := authority.bind (RuntimeApi.ofAuthority · curlTransport)
+  let send ← socketTransport
+  let some api := authority.bind (RuntimeApi.ofAuthority · send)
     | throw <| IO.userError "Invalid AWS_LAMBDA_RUNTIME_API"
   serve api prepare
 
