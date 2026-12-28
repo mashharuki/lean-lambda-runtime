@@ -74,8 +74,34 @@ Five variants were deployed side by side with temporary timing probes and invoke
 Receiving the 6 MB body at 128 MiB (first byte to last, from the probes): curl 55 ms, Lean client 1284 ms, with 1 MiB reads 241 ms. CPU time of the whole GET fell from 95 to 38 ms. The other phases are about the same for all Lean variants.
 
 - Replacing 64 KiB with 1 MiB is enough to make the Lean client faster than curl at every size measured.
-- Preallocating in `Wire.readChunked` changes the time little (about 5% at 128 MiB). It lowered the max memory at 1024 MiB from 168 to 142 MB. The Lambda emulator sends a large event as one HTTP chunk, and `readChunked` grows its buffer by doubling.
+- Preallocating in `Wire.readChunked` changes the time little (about 5% at 128 MiB). On its own it lowered the max memory at 1024 MiB from 168 to 142 MB, but not together with the 1 MiB buffer (next section). The Lambda emulator sends a large event as one HTTP chunk, and `readChunked` grows its buffer by doubling.
 - On a local arm64 machine with a whole CPU, the receive phase differs (about 20 ms against 3 ms) but the total does not, which is why the first local measurements missed it.
 - Not measured: buffer sizes other than 64 KiB and 1 MiB.
 
-Both changes are applied in `lean/AwsLambda`. Small events (100 B and 10 KB) on local arm64, with a whole CPU and with 0.072 CPU for 100 B, showed no slowdown from the 1 MiB reads. They were not measured on AWS.
+Both changes are applied in `lean/AwsLambda`. Small events (100 B and 10 KB) on local arm64, with a whole CPU and with 0.072 CPU for 100 B, showed no slowdown from the 1 MiB reads.
+
+## The merged code on AWS (2026-12-28)
+
+`main` at `1836df6`, without timing probes, on the same stack setup. Times are p50 / p90 in ms.
+
+Small event, `scripts/aws-bench.py`. Raw samples: `2026-12-bench-main-small.json`.
+
+| Memory MiB | Warm, Lean | Init, Lean | Max memory MB | Python 3.13 warm |
+|---|---|---|---|---|
+| 128 | 1.61 / 8.46 | 267.1 / 322.0 | 87 | 1.44 / 1.54 |
+| 256 | 1.57 / 1.71 | 263.8 / 295.1 | 87 | 1.41 / 1.47 |
+| 512 | 1.56 / 1.76 | 253.5 / 279.2 | 95 | 1.48 / 1.60 |
+| 1024 | 1.61 / 1.82 | 268.2 / 300.4 | 95 | 1.51 / 1.69 |
+
+With the 1 GiB default stack the function still fails to start from 128 to 512 MiB.
+
+Large event (25 invocations for each row, 5 of them cold; all succeeded with the expected response length). Raw samples: `2026-12-bench-main-large.json`.
+
+| Memory MiB | Event | Warm | Max memory MB |
+|---|---|---|---|
+| 128 | 1 MB | 314.26 / 331.09 | 100 |
+| 128 | 6 MB | 1888.29 / 1987.63 | 104 |
+| 1024 | 1 MB | 38.95 / 49.92 | 139 |
+| 1024 | 6 MB | 232.17 / 247.29 | 174 |
+
+At 1024 MiB and 6 MB the max memory (174 MB) is above the earlier curl (157 MB) and `f1994ae` (168 MB) runs. The cause is not identified.
