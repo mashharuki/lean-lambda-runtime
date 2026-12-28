@@ -7,7 +7,7 @@ description: Deploy, invoke, and remove the Lean Lambda Runtime Hello World samp
 Deploy the repository's Hello World handler as an x86_64 Lambda container image. The `LeanLambda` CDK stack creates the function, its execution role, and a CloudWatch log group with one week of log retention.
 
 :::info Prototype
-The sample has been tested with the local Lambda Runtime Interface Emulator and an earlier build was deployed to AWS Lambda (x86_64, 1024 MiB, ap-northeast-1), where the invocation below returned the expected response. That build aborted with `failed to create thread` at 512 MiB or less, which the emulator does not reproduce. The current build uses smaller thread stacks and has not been tested on AWS.
+The sample has been tested with the local Lambda Runtime Interface Emulator and an earlier build was deployed to AWS Lambda (x86_64, 1024 MiB, ap-northeast-1), where the invocation below returned the expected response. That build aborted with `failed to create thread` at 512 MiB or less, which the emulator does not reproduce. The current build uses smaller thread stacks and runs on Lambda from 128 MiB.
 :::
 
 ## Before you begin

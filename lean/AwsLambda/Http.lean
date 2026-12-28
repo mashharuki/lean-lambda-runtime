@@ -25,7 +25,7 @@ def maxResponseBytes : Nat := 6 * 1024 * 1024
 private def failed : IO.Error := IO.userError "Runtime API transport failed"
 
 /-- Split `http://host:port/path`. -/
-private def parseUrl (url : String) : Option (String × UInt16 × String) := do
+def parseUrl (url : String) : Option (String × UInt16 × String) := do
   let "" :: rest := url.splitOn "http://" | none
   let authority :: segments@(_ :: _) := (String.intercalate "http://" rest).splitOn "/" | none
   let [host, port] := authority.splitOn ":" | none
@@ -34,7 +34,7 @@ private def parseUrl (url : String) : Option (String × UInt16 × String) := do
   return (host, port.toUInt16, "/" ++ String.intercalate "/" segments)
 
 /-- The bytes of a request. Line breaks in the path or a header would inject headers. -/
-private def encodeRequest (host : String) (port : UInt16) (path : String) (payload : Option String)
+def encodeRequest (host : String) (port : UInt16) (path : String) (payload : Option String)
     (headers : List (String × String)) : Option (Array ByteArray) := do
   let clean (s : String) := s.toList.all fun c => c != '\r' && c != '\n'
   guard (clean path && headers.all fun (name, value) => clean name && clean value)

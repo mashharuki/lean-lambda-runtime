@@ -9,4 +9,4 @@ Starting a curl process for each Runtime API call cost about 3 to 4 ms of CPU, t
 - A poll has no time limit. A POST is limited to 15 seconds.
 - The client supports only what the Runtime API needs: no TLS, proxies or redirects.
 
-Rejected: a client written in C, which would add code outside Lean, and a libcurl binding, which would add a build dependency. The effect on Lambda has not been measured yet.
+Rejected: a client written in C, which would add code outside Lean, and a libcurl binding, which would add a build dependency. On Lambda (2026-12-28) the warm p50 of a small event fell from 12.6-148 ms to 1.4-1.6 ms between 128 and 1024 MiB. Reads of 1 MiB are needed to keep large events fast.

@@ -57,14 +57,14 @@ def wireTests : IO Unit := do
     check (parse text 1000).isNone s!"accepted: {text.take 80}"
 
 def transportTests : IO Unit := do
-  let send ← socketTransport
-  for (url, headers) in [("http://127.0.0.1:1/a\r\nX: y", []),
-      ("http://127.0.0.1:1/a", [("x", "y\r\nz: w")]), ("https://127.0.0.1:1/a", [])] do
-    let rejected ← try
-      discard <| send url (some "{}") headers
-      pure false
-    catch _ => pure true
-    check rejected "unsafe request sent"
+  -- Tested without a socket: a refused connection would also make a request fail.
+  check (parseUrl "http://127.0.0.1:1/a" == some ("127.0.0.1", 1, "/a")) "url"
+  check (parseUrl "https://127.0.0.1:1/a").isNone "https accepted"
+  let encodes path headers := (encodeRequest "h" 1 path (some "{}") headers).isSome
+  check (encodes "/a" [("x", "y")]) "safe request rejected"
+  for (path, headers) in [("/a\r\nX: y", []), ("/a\nX: y", []),
+      ("/a", [("x", "y\r\nz: w")]), ("/a", [("x\r\nz", "w")])] do
+    check (!encodes path headers) "unsafe request encoded"
 
 def main : IO Unit := do
   wireTests

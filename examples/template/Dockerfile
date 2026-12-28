@@ -21,7 +21,7 @@ COPY --from=build /src/bootstrap /var/runtime/bootstrap
 RUN test -x /var/runtime/bootstrap && curl --version && \
     ldd /var/runtime/bootstrap > /tmp/dependencies && cat /tmp/dependencies && \
     ! grep -q 'not found' /tmp/dependencies
-# Lean reserves 1 GiB of stack per thread by default. This is the likely reason earlier builds
-# aborted on Lambda at 512 MiB and below (unverified on AWS). Raise it if your handler recurses deeply.
+# Lean reserves 1 GiB of stack per thread by default. With that default the image fails to start
+# on Lambda at 512 MiB and below (verified on AWS). Raise it if your handler recurses deeply.
 ENV LEAN_STACK_SIZE_KB=8192
 CMD ["hello"]

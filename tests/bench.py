@@ -72,7 +72,7 @@ class BenchTest(unittest.TestCase):
         self.assertEqual(results[0]["error"], "Runtime.ExitError")
         self.assertNotIn("secret", json.dumps(results))
         self.assertTrue(all("error" not in r for r in results if r["memory"] == 256))
-        self.assertIn("起動失敗 (Runtime.ExitError)", bench.table(results))
+        self.assertIn("failed (Runtime.ExitError)", bench.table(results))
 
     def test_removes_the_baseline_when_a_call_fails(self):
         aws = FakeAws()

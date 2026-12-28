@@ -118,12 +118,12 @@ def run(aws, function, memories, cold, warm, discard, progress=lambda message: N
 
 
 def table(results):
-    lines = ["| 条件 | メモリ MiB | Init p50 / p90 ms | ウォーム p50 / p90 ms | 最大使用 MB |",
+    lines = ["| Setting | Memory MiB | Init p50 / p90 ms | Warm p50 / p90 ms | Max memory MB |",
              "|---|---|---|---|---|"]
     for result in results:
         head = f"| {result['name']} | {result['memory']} |"
         if "error" in result:
-            lines.append(f"{head} 起動失敗 ({result['error']}) | - | - |")
+            lines.append(f"{head} failed ({result['error']}) | - | - |")
             continue
         init = [sample["init_ms"] for sample in result["cold"]]
         duration = [sample["duration_ms"] for sample in result["warm"]]
