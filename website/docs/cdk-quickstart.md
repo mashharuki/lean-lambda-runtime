@@ -111,10 +111,10 @@ make synth CDK_PROJECT=apigateway-lambda
 
 The integration test runs the Lean executable against a mock Lambda Runtime API and checks the proxy response. Synthesis writes the gateway configuration and permissions to `examples/apigateway-lambda/infra/cdk.out/LeanApiGateway.template.json`.
 
-Build the image and start the Lambda Runtime Interface Emulator in one terminal.
+Build the image and start the Lambda Runtime Interface Emulator in one terminal, from the repository root. For ARM64, use `--platform linux/arm64` in both commands.
 
 ```sh
-docker build --platform linux/amd64 --provenance=false \
+docker build --platform linux/amd64 --provenance=false -f docker/Dockerfile \
   --build-arg LEAN_EXECUTABLE=apigateway -t lean-lambda:apigateway .
 docker run --rm --platform linux/amd64 -p 127.0.0.1:9001:8080 lean-lambda:apigateway
 ```
