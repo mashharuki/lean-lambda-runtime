@@ -6,7 +6,7 @@
 
 Bringing Formal Verification to Serverless Computing.
 
-**Project status: early release (0.2.0).** The code is tested locally with the Lambda Runtime Interface Emulator and has been measured on AWS Lambda (x86_64 and ARM64, 128 to 1024 MiB, ap-northeast-1). The handler API may change. [Changelog](CHANGELOG.md)
+**Project status: early release (0.3.0).** The code is tested locally with the Lambda Runtime Interface Emulator and has been measured on AWS Lambda (x86_64 and ARM64, 128 to 1024 MiB, ap-northeast-1). The handler API may change. [Changelog](CHANGELOG.md)
 
 This is an unofficial community project. It is not affiliated with AWS or the Lean FRO.
 
@@ -44,7 +44,7 @@ Use Lean 4.37.1 and add to `lakefile.lean`:
 
 ```lean
 require «lean-lambda-runtime» from git
-  "https://github.com/mashharuki/lean-lambda-runtime.git" @ "v0.2.0"
+  "https://github.com/mashharuki/lean-lambda-runtime.git" @ "v0.3.0"
 ```
 
 Then `import AwsLambda`. The image that runs the executable should set `LEAN_STACK_SIZE_KB=8192` (see the template Dockerfile). The setting also bounds the handler's own recursion: deep recursion that fits in Lean's 1 GiB default aborts the process with a stack overflow, which the runtime cannot report as `HandlerError`. Raise the value for such handlers.
