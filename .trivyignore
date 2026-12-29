@@ -2,3 +2,8 @@
 # Lambda runs container images as its own least-privileged Linux user, so the image does not need
 # a USER instruction: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html
 DS-0002
+
+# DS-0026: the Dockerfile has no HEALTHCHECK.
+# Lambda manages the runtime process itself and resets the environment after a crash or timeout:
+# https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+DS-0026

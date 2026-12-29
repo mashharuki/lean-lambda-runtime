@@ -2,6 +2,8 @@
 ARG TARGETARCH
 FROM public.ecr.aws/lambda/provided:al2023@sha256:07c2fb90a115c4abd85c1b3981fa1e3a7178ae39f6a58b3c3e9142eb06d251aa AS base-amd64
 FROM public.ecr.aws/lambda/provided:al2023@sha256:87fa2d8d5dd053118eca3762b14764beb05847461b56e7b8eb4670b2ea365f0f AS base-arm64
+# This selects one of the two pinned stages above, not an untagged image.
+# trivy:ignore:DS-0001
 FROM base-${TARGETARCH} AS base
 
 FROM base AS build
