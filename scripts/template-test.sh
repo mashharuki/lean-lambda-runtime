@@ -9,8 +9,8 @@ platform=${1:-linux/amd64}
 
 cmp "$repo/lean-toolchain" "$template/lean-toolchain" ||
   { echo "The template toolchain differs from the runtime toolchain" >&2; exit 1; }
-grep -q '@ "v0.2.0"' "$template/lakefile.lean" ||
-  { echo "The template must require the v0.2.0 tag" >&2; exit 1; }
+grep -q '@ "v0.3.0"' "$template/lakefile.lean" ||
+  { echo "The template must require the v0.3.0 tag" >&2; exit 1; }
 
 work=$(mktemp -d)
 container=

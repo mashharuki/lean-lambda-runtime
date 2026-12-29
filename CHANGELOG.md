@@ -2,8 +2,14 @@
 
 ## Unreleased
 
+## 0.3.0
+
+The samples and the template can now target ARM64 as well as x86_64. The runtime library is unchanged from 0.2.0.
+
 - Support ARM64. x86_64 stays the default. Use `docker build --platform linux/arm64`, `ARCH=arm64` with the Make targets, or `-c arch=arm64` with CDK. The runtime code is unchanged. Measurements are in `docs/investigations/2026-12-arm64.md`.
 - `scripts/aws-bench.py` creates its Python baseline with the architecture of the measured function.
+- The Dockerfiles select the architecture with `TARGETARCH`, so they need BuildKit (the default builder in current Docker versions).
+- Fix the API Gateway image build command in the CDK quickstart, which did not name the Dockerfile.
 
 ## 0.2.0
 

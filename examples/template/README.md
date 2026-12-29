@@ -1,6 +1,6 @@
 # Lean Lambda Hello World
 
-A starting point for a Lean 4 function on AWS Lambda, using [lean-lambda-runtime](https://github.com/mashharuki/lean-lambda-runtime) v0.2.0. Copy this directory into your own repository.
+A starting point for a Lean 4 function on AWS Lambda, using [lean-lambda-runtime](https://github.com/mashharuki/lean-lambda-runtime) v0.3.0. Copy this directory into your own repository.
 
 You need Docker (Linux x86_64 or ARM64 builds) and, to deploy, Node.js 24 and an AWS profile. The Docker build installs Lean; its version in `lean-toolchain` must match the runtime release.
 
