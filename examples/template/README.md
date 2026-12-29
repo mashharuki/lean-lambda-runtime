@@ -2,7 +2,7 @@
 
 A starting point for a Lean 4 function on AWS Lambda, using [lean-lambda-runtime](https://github.com/mashharuki/lean-lambda-runtime) v0.2.0. Copy this directory into your own repository.
 
-You need Docker (Linux x86_64 builds) and, to deploy, Node.js 24 and an AWS profile. The Docker build installs Lean; its version in `lean-toolchain` must match the runtime release.
+You need Docker (Linux x86_64 or ARM64 builds) and, to deploy, Node.js 24 and an AWS profile. The Docker build installs Lean; its version in `lean-toolchain` must match the runtime release.
 
 ## Run locally
 
@@ -10,6 +10,8 @@ You need Docker (Linux x86_64 builds) and, to deploy, Node.js 24 and an AWS prof
 docker build --platform linux/amd64 --provenance=false -t lean-lambda-hello .
 docker run --rm --platform linux/amd64 -p 127.0.0.1:9000:8080 lean-lambda-hello
 ```
+
+For ARM64, use `--platform linux/arm64` in both commands.
 
 In a second terminal:
 
@@ -32,6 +34,8 @@ npm run build
 npx cdk bootstrap
 BUILDX_NO_DEFAULT_ATTESTATIONS=1 npm run deploy
 ```
+
+The function uses x86_64 by default. For ARM64, deploy with `npm run deploy -- -c arch=arm64`, and pass the same option on every later deployment.
 
 Invoke the function using the `FunctionName` output:
 

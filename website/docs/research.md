@@ -10,7 +10,7 @@ A warm environment loops over invocations. GET next can block while the environm
 
 Lake compiles an executable target through generated C and a native linker. A library target exposes importable modules. The selected stable release has derived FromJson/ToJson, IO.getEnv, catchable IO errors, temporary files and a subprocess API with argv and stdin. Its Std.Http entry point documents an HTTP/1.1 server and sans-I/O protocol components. Building a client from these would add protocol work. Use a small POSIX binding for updating the current process trace environment. [Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/) · [Pinned Lean source](https://github.com/leanprover/lean4/tree/v4.31.0/src) · [Std.Http](https://github.com/leanprover/lean4/blob/v4.31.0/src/Std/Http.lean)
 
-macOS executables cannot be deployed to Linux. Build and check shared library resolution in the target AL2023 image. AArch64 would require its own toolchain, Lambda image architecture and validation. It is untested. [Lean releases](https://github.com/leanprover/lean4/releases/tag/v4.31.0)
+macOS executables cannot be deployed to Linux. Build and check shared library resolution in the target AL2023 image. AArch64 would require its own toolchain, Lambda image architecture and validation. It was untested at the time of this note; see the [ARM64 measurements](https://github.com/mashharuki/lean-lambda-runtime/blob/main/docs/investigations/2026-12-arm64.md). [Lean releases](https://github.com/leanprover/lean4/releases/tag/v4.31.0)
 
 ## Prior art
 

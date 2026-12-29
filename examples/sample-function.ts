@@ -31,18 +31,27 @@ export function addSampleFunction(
     }),
   );
 
+  // Select with `-c arch=arm64`. The image and the function must use the same architecture.
+  const arch = stack.node.tryGetContext("arch") ?? "x86_64";
+  if (arch !== "x86_64" && arch !== "arm64") {
+    throw new Error(`arch must be x86_64 or arm64, not "${arch}"`);
+  }
+  const arm = arch === "arm64";
+
   const fn = new lambda.DockerImageFunction(stack, id, {
     code: lambda.DockerImageCode.fromImageAsset(
       path.resolve(__dirname, "../../../.."),
       {
         file: "docker/Dockerfile",
-        platform: assets.Platform.LINUX_AMD64,
+        platform: arm
+          ? assets.Platform.LINUX_ARM64
+          : assets.Platform.LINUX_AMD64,
         buildArgs: { LEAN_EXECUTABLE: executable },
         // Stage the same build inputs as a local Docker build.
         ignoreMode: IgnoreMode.DOCKER,
       },
     ),
-    architecture: lambda.Architecture.X86_64,
+    architecture: arm ? lambda.Architecture.ARM_64 : lambda.Architecture.X86_64,
     timeout: Duration.seconds(15),
     // Runs from 128 MiB with LEAN_STACK_SIZE_KB=8192 (set in the image). More memory also means more CPU.
     memorySize: 1024,

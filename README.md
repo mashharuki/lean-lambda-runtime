@@ -6,11 +6,11 @@
 
 Bringing Formal Verification to Serverless Computing.
 
-**Project status: early release (0.2.0).** The code is tested locally with the Lambda Runtime Interface Emulator and has been measured on AWS Lambda (x86_64, 128 to 1024 MiB, ap-northeast-1). The handler API may change. [Changelog](CHANGELOG.md)
+**Project status: early release (0.2.0).** The code is tested locally with the Lambda Runtime Interface Emulator and has been measured on AWS Lambda (x86_64 and ARM64, 128 to 1024 MiB, ap-northeast-1). The handler API may change. [Changelog](CHANGELOG.md)
 
 This is an unofficial community project. It is not affiliated with AWS or the Lean FRO.
 
-Run a typed Lean 4 handler on AWS Lambda. This library handles the Runtime API protocol, so an application can keep its business logic and proofs in the same Lean project. The MVP targets **Lean 4.37.1**, **Linux x86_64** and the **Amazon Linux 2023 OS-only Lambda image**.
+Run a typed Lean 4 handler on AWS Lambda. This library handles the Runtime API protocol, so an application can keep its business logic and proofs in the same Lean project. The MVP targets **Lean 4.37.1**, **Linux x86_64 or ARM64** and the **Amazon Linux 2023 OS-only Lambda image**.
 
 ```mermaid
 flowchart LR
@@ -36,7 +36,7 @@ curl -fsS -d '{"name":"Lean"}' http://127.0.0.1:9000/2015-03-31/functions/functi
 # {"message":"Hello, Lean!"}
 ```
 
-The [template README](examples/template/README.md) covers deployment.
+For ARM64, use `--platform linux/arm64` in both commands. The [template README](examples/template/README.md) covers deployment.
 
 ## Add to an existing Lake project
 
@@ -94,7 +94,7 @@ The native executable expects AWS_LAMBDA_RUNTIME_API from Lambda or a mock. For 
 make rie
 ```
 
-With Docker running, this builds the x86_64 image and checks warm requests and a 6 MiB event in one emulator with a 256 MiB memory limit. This is a local check: it does not reproduce the Lambda sandbox, and an earlier build aborted on Lambda at 512 MiB or less (see [Verification and known limitations](#verification-and-known-limitations)). To try the sample interactively, start it with `make run`, then invoke it from a second terminal:
+With Docker running, this builds the x86_64 image (or ARM64 with `make rie ARCH=arm64`) and checks warm requests and a 6 MiB event in one emulator with a 256 MiB memory limit. This is a local check: it does not reproduce the Lambda sandbox, and an earlier build aborted on Lambda at 512 MiB or less (see [Verification and known limitations](#verification-and-known-limitations)). To try the sample interactively, start it with `make run`, then invoke it from a second terminal:
 
 ```sh
 make invoke
@@ -123,6 +123,8 @@ The three CDK projects share one npm lockfile in `examples/`. From the repositor
 
 Set `CDK_PROJECT` to a directory name to build, synthesize, or deploy one project. For example, run `make synth CDK_PROJECT=apigateway-lambda`. Deployment defaults to Hello World.
 
+The image and function use x86_64 by default. Add `ARCH=arm64` to `make synth` or `make deploy` to use ARM64.
+
 After deployment has been approved, select the AWS profile and region for the target account and start Docker. Bootstrap the environment once if required, then deploy. These targets create AWS resources:
 
 ```sh
@@ -138,7 +140,7 @@ The stack outputs the function and log group names. It provisions a 1024 MiB fun
 
 Kernel-checked theorems cover `stepWith`, the code that handles each invocation: a usable request ID gets exactly one POST attempt, a failed POST is not retried, and rejected events never reach the handler. They depend only on Lean's standard axioms. Two earlier theorems about a pure lifecycle model have no axiom dependencies. The `serve` loop as a whole, the C binding, compiler, HTTP client, network and AWS environment are outside these proofs. [Specification](website/docs/specification.md)
 
-The MVP processes one complete UTF-8 JSON event at a time. The HTTP client reads each body in memory over one TCP connection per invocation and enforces a 6 MiB limit on events. A larger event with a valid request ID receives an EventTooLarge error. A response over 6 MiB is reported as ResponseTooLarge. Accepted events are decoded in memory. JSON structure and handler allocations also affect peak memory. Fatal process errors and Lambda timeouts can interrupt a handler. A lost POST acknowledgement ends the worker. Delivery and application side effects require application-level idempotency. The MVP supports a host:port Runtime API authority and a single compiled handler per image. The Hello World image ran successfully on Lambda at 768 MiB and above and aborted with `failed to create thread` at 512 MiB and below. The likely cause is the 1 GiB stack that Lean reserves per thread. The image now sets `LEAN_STACK_SIZE_KB=8192`, with which it runs at 128 MiB (verified on Lambda, x86_64, ap-northeast-1). `make rie` runs under a 256 MiB container limit, which does not reproduce the abort, but it checks that the large stacks are gone. ARM64, streaming and production performance remain unverified. [Measurements](docs/investigations)
+The MVP processes one complete UTF-8 JSON event at a time. The HTTP client reads each body in memory over one TCP connection per invocation and enforces a 6 MiB limit on events. A larger event with a valid request ID receives an EventTooLarge error. A response over 6 MiB is reported as ResponseTooLarge. Accepted events are decoded in memory. JSON structure and handler allocations also affect peak memory. Fatal process errors and Lambda timeouts can interrupt a handler. A lost POST acknowledgement ends the worker. Delivery and application side effects require application-level idempotency. The MVP supports a host:port Runtime API authority and a single compiled handler per image. The Hello World image ran successfully on Lambda at 768 MiB and above and aborted with `failed to create thread` at 512 MiB and below. The likely cause is the 1 GiB stack that Lean reserves per thread. The image now sets `LEAN_STACK_SIZE_KB=8192`, with which it runs at 128 MiB (verified on Lambda, x86_64 and ARM64, ap-northeast-1). `make rie` runs under a 256 MiB container limit, which does not reproduce the abort, but it checks that the large stacks are gone. On ARM64 only the Hello World sample was run on Lambda. Streaming and production performance remain unverified. [Measurements](docs/investigations)
 
 ## Project guide
 

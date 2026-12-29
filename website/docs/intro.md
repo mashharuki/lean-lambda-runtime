@@ -50,7 +50,7 @@ make test
 make rie
 ```
 
-`make test` builds the sample, checks the Lean proofs, and runs a mock Runtime API integration test. `make rie` builds the Amazon Linux 2023 x86_64 image and exercises repeated invocations in the local emulator.
+`make test` builds the sample, checks the Lean proofs, and runs a mock Runtime API integration test. `make rie` builds the Amazon Linux 2023 x86_64 image (ARM64 with `ARCH=arm64`) and exercises repeated invocations in the local emulator.
 
 To send a sample request interactively, run `make run`, then from another terminal run:
 
@@ -75,10 +75,10 @@ Kernel-checked theorems cover the code that handles each invocation: a usable re
 ## Current scope
 
 - Lean 4.37.1
-- Linux x86_64
+- Linux x86_64 (default) or ARM64
 - Amazon Linux 2023 Lambda container image
 - One JSON event and response per invocation
 - 6 MiB event body limit
-- No ARM64, response streaming, Lambda Extensions, or AWS deployment automation
+- No response streaming, Lambda Extensions, or AWS deployment automation
 
 The example CDK stack can be built and synthesized locally. Review the template before deploying to an AWS account.
