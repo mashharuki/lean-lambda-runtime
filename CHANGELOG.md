@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Support ARM64. x86_64 stays the default. Use `docker build --platform linux/arm64`, `ARCH=arm64` with the Make targets, or `-c arch=arm64` with CDK. The runtime code is unchanged. Measurements are in `docs/investigations/2026-12-arm64.md`.
+- `scripts/aws-bench.py` creates its Python baseline with the architecture of the measured function.
+
 ## 0.2.0
 
 The runtime now talks to the Runtime API with its own HTTP client, which makes warm invocations much faster.

@@ -4,7 +4,7 @@ sidebar_label: CDK quickstart
 description: Deploy, invoke, and remove the Lean Lambda Runtime Hello World sample on AWS.
 ---
 
-Deploy the repository's Hello World handler as an x86_64 Lambda container image. The `LeanLambda` CDK stack creates the function, its execution role, and a CloudWatch log group with one week of log retention.
+Deploy the repository's Hello World handler as a Lambda container image, on x86_64 by default or on ARM64. The `LeanLambda` CDK stack creates the function, its execution role, and a CloudWatch log group with one week of log retention.
 
 :::info Prototype
 The sample has been tested with the local Lambda Runtime Interface Emulator and an earlier build was deployed to AWS Lambda (x86_64, 1024 MiB, ap-northeast-1), where the invocation below returned the expected response. That build aborted with `failed to create thread` at 512 MiB or less, which the emulator does not reproduce. The current build uses smaller thread stacks and runs on Lambda from 128 MiB.
@@ -13,7 +13,7 @@ The sample has been tested with the local Lambda Runtime Interface Emulator and 
 ## Before you begin
 
 - Clone this repository and run the commands from its root in a Bash or Zsh shell.
-- Install GNU Make, Node.js 24 with npm, AWS CLI v2, and Docker with support for building Linux x86_64 images. Start Docker before deploying. The Docker build installs the pinned Lean toolchain.
+- Install GNU Make, Node.js 24 with npm, AWS CLI v2, and Docker with support for building Linux images for the architecture you deploy (x86_64 by default). Start Docker before deploying. The Docker build installs the pinned Lean toolchain.
 - Use an AWS profile authorized to deploy the stack, publish its image, read its CloudFormation outputs, and invoke the function. If the environment needs bootstrapping, use an identity authorized to create the CDK bootstrap resources.
 
 ## 1. Select and prepare the AWS environment
@@ -51,6 +51,8 @@ This command builds the image locally, publishes it to the bootstrap ECR reposit
 ```sh
 make deploy
 ```
+
+For ARM64, run `make deploy ARCH=arm64`, and pass the same option on every later deployment and to `make synth`.
 
 When the stack is ready, CDK prints the function and log group names under `Outputs`.
 
@@ -109,10 +111,10 @@ make synth CDK_PROJECT=apigateway-lambda
 
 The integration test runs the Lean executable against a mock Lambda Runtime API and checks the proxy response. Synthesis writes the gateway configuration and permissions to `examples/apigateway-lambda/infra/cdk.out/LeanApiGateway.template.json`.
 
-Build the image and start the Lambda Runtime Interface Emulator in one terminal.
+Build the image and start the Lambda Runtime Interface Emulator in one terminal, from the repository root. For ARM64, use `--platform linux/arm64` in both commands.
 
 ```sh
-docker build --platform linux/amd64 --provenance=false \
+docker build --platform linux/amd64 --provenance=false -f docker/Dockerfile \
   --build-arg LEAN_EXECUTABLE=apigateway -t lean-lambda:apigateway .
 docker run --rm --platform linux/amd64 -p 127.0.0.1:9001:8080 lean-lambda:apigateway
 ```

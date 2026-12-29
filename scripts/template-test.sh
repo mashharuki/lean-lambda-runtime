@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Build a copy of the consumer template against this checkout and invoke it in the emulator.
+# Usage: template-test.sh [linux/amd64|linux/arm64]
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 template="$repo/examples/template"
 image=lean-lambda-template:local
+platform=${1:-linux/amd64}
 
 cmp "$repo/lean-toolchain" "$template/lean-toolchain" ||
   { echo "The template toolchain differs from the runtime toolchain" >&2; exit 1; }
@@ -31,8 +33,8 @@ if count != 1:
 path.write_text(text)
 PYTHON
 
-docker build --platform linux/amd64 --provenance=false -t "$image" "$work"
-container=$(docker run --platform linux/amd64 -d -p 127.0.0.1::8080 "$image")
+docker build --platform "$platform" --provenance=false -t "$image" "$work"
+container=$(docker run --platform "$platform" -d -p 127.0.0.1::8080 "$image")
 endpoint=$(docker port "$container" 8080/tcp)
 for _ in {1..60}; do
   if curl -s -o /dev/null --max-time 1 "http://$endpoint/"; then break; fi

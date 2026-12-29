@@ -86,7 +86,9 @@ def measure(aws, name, memory, variables, cold, warm, discard):
 
 
 def run(aws, function, memories, cold, warm, discard, progress=lambda message: None):
-    role = aws(["lambda", "get-function-configuration", "--function-name", function])["Role"]
+    configuration = aws(["lambda", "get-function-configuration", "--function-name", function])
+    role = configuration["Role"]
+    architecture = configuration.get("Architectures", ["x86_64"])[0]
     baseline = function[:51] + "-bench-python"
     results = []
 
@@ -106,7 +108,7 @@ def run(aws, function, memories, cold, warm, discard, progress=lambda message: N
             entry.external_attr = 0o644 << 16
             bundle.writestr(entry, PYTHON_HANDLER)
         aws(["lambda", "create-function", "--function-name", baseline, "--runtime", "python3.13",
-             "--handler", "index.handler", "--role", role, "--architectures", "x86_64",
+             "--handler", "index.handler", "--role", role, "--architectures", architecture,
              "--timeout", "15", "--memory-size", str(memories[0]), "--zip-file", f"fileb://{archive}"])
         try:
             aws(["lambda", "wait", "function-active-v2", "--function-name", baseline])

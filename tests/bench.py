@@ -21,7 +21,8 @@ COLD = WARM.rstrip("\n") + "Init Duration: 210.25 ms\t\n"
 class FakeAws:
     """Answers the CLI calls; a function is cold after each configuration change."""
 
-    def __init__(self, broken_memory=None):
+    def __init__(self, broken_memory=None, architectures=None):
+        self.architectures = architectures
         self.calls, self.memory, self.cold, self.broken = [], {}, {}, broken_memory
 
     def __call__(self, args):
@@ -29,7 +30,10 @@ class FakeAws:
         command = args[1]
         name = args[args.index("--function-name") + 1]
         if command == "get-function-configuration":
-            return {"Role": "arn:aws:iam::000000000000:role/test"}
+            configuration = {"Role": "arn:aws:iam::000000000000:role/test"}
+            if self.architectures:
+                configuration["Architectures"] = self.architectures
+            return configuration
         if command in ("create-function", "update-function-configuration"):
             self.memory[name] = int(args[args.index("--memory-size") + 1])
             self.cold[name] = True
@@ -66,6 +70,13 @@ class BenchTest(unittest.TestCase):
             self.assertTrue(all("init_ms" in sample for sample in result["cold"]))
             self.assertTrue(all("init_ms" not in sample for sample in result["warm"]))
         self.assertEqual(aws.calls[-1][1], "delete-function")
+
+    def test_baseline_uses_the_architecture_of_the_function(self):
+        for architectures, expected in ((["arm64"], "arm64"), (["x86_64"], "x86_64"), (None, "x86_64")):
+            aws = FakeAws(architectures=architectures)
+            bench.run(aws, "fn", [128], cold=1, warm=1, discard=0)
+            create = next(call for call in aws.calls if call[1] == "create-function")
+            self.assertEqual(create[create.index("--architectures") + 1], expected)
 
     def test_records_a_failed_setting_without_its_message(self):
         results = bench.run(FakeAws(broken_memory=128), "fn", [128, 256], cold=1, warm=1, discard=0)

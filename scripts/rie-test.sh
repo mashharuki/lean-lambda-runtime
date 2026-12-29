@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-container=$(docker run --memory=256m --memory-swap=256m --platform linux/amd64 -d -p 127.0.0.1::8080 "${1:-lean-lambda:local}")
+image=${1:-lean-lambda:local}
+platform=$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$image")
+container=$(docker run --memory=256m --memory-swap=256m --platform "$platform" -d -p 127.0.0.1::8080 "$image")
 trap 'docker rm -f "$container" >/dev/null' EXIT
 endpoint=$(docker port "$container" 8080/tcp)
 for _ in {1..60}; do
