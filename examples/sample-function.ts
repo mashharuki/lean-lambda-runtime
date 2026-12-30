@@ -1,24 +1,33 @@
-import * as path from "node:path";
 import {
   aws_ecr_assets as assets,
   CfnOutput,
   Duration,
-  IgnoreMode,
   aws_iam as iam,
+  IgnoreMode,
   aws_lambda as lambda,
   aws_logs as logs,
   type Stack,
 } from "aws-cdk-lib";
+import * as path from "node:path";
 
+/**
+ * Sample Lambda Function CDK Stack
+ * @param stack 
+ * @param id 
+ * @param executable 
+ * @returns 
+ */
 export function addSampleFunction(
   stack: Stack,
   id: string,
   executable: "hello" | "apigateway" | "itemapi",
 ) {
+  // Log Group
   const group = new logs.LogGroup(stack, "Logs", {
     retention: logs.RetentionDays.ONE_WEEK,
   });
 
+  // Execution Role
   const role = new iam.Role(stack, "ExecutionRole", {
     assumedBy: new iam.ServicePrincipal("lambda.amazonaws.com"),
   });
@@ -38,6 +47,7 @@ export function addSampleFunction(
   }
   const arm = arch === "arm64";
 
+  // Lambda Function
   const fn = new lambda.DockerImageFunction(stack, id, {
     code: lambda.DockerImageCode.fromImageAsset(
       path.resolve(__dirname, "../../../.."),
@@ -59,7 +69,12 @@ export function addSampleFunction(
     logGroup: group,
   });
 
+  // ====================================================================================
+  // Outputs
+  // ====================================================================================
+
   new CfnOutput(stack, "FunctionName", { value: fn.functionName });
   new CfnOutput(stack, "LogGroupName", { value: group.logGroupName });
+
   return fn;
 }
